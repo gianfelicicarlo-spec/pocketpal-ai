@@ -24,6 +24,7 @@ const languageRegistry = {
   ko: {displayName: '한국어 (KO)'},
   ms: {displayName: 'Melayu (MS)'},
   pl: {displayName: 'Polski (PL)'},
+  it: {displayName: 'Italiano (IT)'},
   pt: {displayName: 'Português (PT)'},
   pt_BR: {displayName: 'Português (PT_BR)'},
   ru: {displayName: 'Русский (RU)'},
@@ -48,6 +49,7 @@ export const languageDisplayNames: Record<AvailableLanguage, string> = {
   ko: languageRegistry.ko.displayName,
   ms: languageRegistry.ms.displayName,
   pl: languageRegistry.pl.displayName,
+  it: languageRegistry.it.displayName,
   pt: languageRegistry.pt.displayName,
   pt_BR: languageRegistry.pt_BR.displayName,
   ru: languageRegistry.ru.displayName,
@@ -82,6 +84,8 @@ function requireLanguageData(lang: AvailableLanguage): object | null {
       return require('./ms.json');
     case 'pl':
       return require('./pl.json');
+    case 'it':
+      return require('./it.json');
     case 'pt':
       return require('./pt.json');
     case 'pt_BR':
@@ -147,6 +151,9 @@ export const l10n = {
   get ms(): Translations {
     return getTranslations('ms');
   },
+  get it(): Translations {
+    return getTranslations('it');
+  },
   get pl(): Translations {
     return getTranslations('pl');
   },
@@ -201,6 +208,7 @@ export const initLocale = (locale?: AvailableLanguage) => {
     ko: require('dayjs/locale/ko'),
     ms: require('dayjs/locale/ms'),
     pl: require('dayjs/locale/pl'),
+    it: require('dayjs/locale/it'),
     pt: require('dayjs/locale/pt'),
     pt_BR: require('dayjs/locale/pt-br'),
     ru: require('dayjs/locale/ru'),
