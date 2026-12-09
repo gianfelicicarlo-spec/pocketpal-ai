@@ -129,7 +129,7 @@
     "importError": "Importazione delle sessioni di chat non riuscita. Controlla il formato del file.",
     "internetSearch": {
       "title": "Ricerca su Internet",
-      "description": "Permetti ai Pal di cercare sul web con i loro strumenti. Usa la tua chiave API: PocketPal non conserva mai le tue chiavi e non instrada le tue ricerche.",
+      "description": "Permetti ai Pal di cercare sul web con i loro strumenti. Usa la tua chiave API: Kat-IA non conserva mai le tue chiavi e non instrada le tue ricerche.",
       "providerLabel": "Motore di ricerca",
       "providerGated": "In arrivo",
       "keyLabel": "Chiave API",
@@ -146,7 +146,7 @@
       "resultCountLabel": "Risultati per ricerca",
       "resultCountDescription": "Meno risultati lasciano più spazio nel contesto del modello.",
       "consentTitle": "Le ricerche escono dal tuo dispositivo",
-      "consentDescription": "Quando un Pal cerca sul web, la tua query viene inviata al provider selezionato tramite Internet. Quando un Pal legge una pagina, l'URL e il contenuto della pagina possono invece essere inviati a un servizio di lettura predefinito (r.jina.ai) se il provider selezionato non ha un lettore nativo. Le chiavi e le query non vengono mai inviate a PocketPal.",
+      "consentDescription": "Quando un Pal cerca sul web, la tua query viene inviata al provider selezionato tramite Internet. Quando un Pal legge una pagina, l'URL e il contenuto della pagina possono invece essere inviati a un servizio di lettura predefinito (r.jina.ai) se il provider selezionato non ha un lettore nativo. Le chiavi e le query non vengono mai inviate a Kat-IA.",
       "consentAccept": "Ho capito",
       "consentRequired": "Accetta l'informativa qui sopra per impostare una chiave e attivare la ricerca.",
       "consentGivenTitle": "La ricerca sul web è attiva",
@@ -585,13 +585,13 @@
     "screenTitle": "Info sull'app",
     "description": "Un'app che porta i modelli linguistici direttamente sul tuo telefono. Si basa su llama.cpp e llama.rn.",
     "supportProject": "Sostieni il progetto",
-    "supportProjectDescription": "Se ti piace usare PocketPal AI, valuta di sostenere il progetto:",
+    "supportProjectDescription": "Se ti piace usare Kat-IA, valuta di sostenere il progetto:",
     "githubButton": "Metti una stella su GitHub",
     "orBy": "oppure",
     "versionCopiedTitle": "Versione copiata",
     "versionCopiedDescription": "Le informazioni sulla versione sono state copiate negli appunti",
     "tour": "Tour",
-    "tourDescription": "Rivedi le schermate di benvenuto per scoprire cosa offre PocketPal AI.",
+    "tourDescription": "Rivedi le schermate di benvenuto per scoprire cosa offre Kat-IA.",
     "showIntroButton": "Mostra di nuovo l'introduzione",
     "privacyPolicy": "Informativa sulla privacy",
     "termsOfService": "Termini di servizio",
@@ -600,10 +600,10 @@
   },
   "feedback": {
     "title": "Invia feedback",
-    "description": "La tua opinione conta! Raccontaci come ti sta aiutando PocketPal AI e cosa possiamo fare per renderlo ancora più utile.",
+    "description": "La tua opinione conta! Raccontaci come ti sta aiutando Kat-IA e cosa possiamo fare per renderlo ancora più utile.",
     "shareThoughtsButton": "Condividi i tuoi pensieri",
     "useCase": {
-      "label": "Per cosa usi PocketPal AI?",
+      "label": "Per cosa usi Kat-IA?",
       "placeholder": "es. riassunti, giochi di ruolo, ecc."
     },
     "featureRequests": {
@@ -615,7 +615,7 @@
       "placeholder": "Condividi qualsiasi altro pensiero tu abbia."
     },
     "usageFrequency": {
-      "label": "Quanto spesso usi PocketPal AI? (Facoltativo)",
+      "label": "Quanto spesso usi Kat-IA? (Facoltativo)",
       "options": {
         "daily": "Ogni giorno",
         "weekly": "Ogni settimana",
@@ -710,7 +710,7 @@
     },
     "chatEmptyPlaceholder": {
       "noModelsTitle": "Nessun modello disponibile",
-      "noModelsDescription": "Scarica un modello per iniziare a chattare con PocketPal",
+      "noModelsDescription": "Scarica un modello per iniziare a chattare con Kat-IA",
       "noModelsButton": "Scarica modello",
       "activateModelTitle": "Attiva un modello per iniziare",
       "activateModelDescription": "Seleziona il modello e scaricalo. Dopo il download, tocca Carica accanto al modello e inizia a chattare.",
@@ -763,7 +763,7 @@
     },
     "modelErrorReportSheet": {
       "title": "Segnala un problema di caricamento del modello",
-      "privacyNote": "Aiutaci a migliorare PocketPal condividendo i dettagli su questo errore. Controlla qui sotto cosa verrà condiviso: puoi deselezionare gli elementi che preferisci non includere.",
+      "privacyNote": "Aiutaci a migliorare Kat-IA condividendo i dettagli su questo errore. Controlla qui sotto cosa verrà condiviso: puoi deselezionare gli elementi che preferisci non includere.",
       "errorMessage": "Messaggio di errore",
       "modelInfo": "Informazioni sul modello",
       "modelName": "Nome",
@@ -781,7 +781,7 @@
       "submit": "Invia segnalazione",
       "success": {
         "title": "Segnalazione inviata",
-        "message": "Grazie per averci aiutato a migliorare PocketPal. La tua segnalazione ci aiuterà a risolvere questo problema."
+        "message": "Grazie per averci aiutato a migliorare Kat-IA. La tua segnalazione ci aiuterà a risolvere questo problema."
       },
       "error": {
         "title": "Segnalazione non riuscita",
@@ -1283,7 +1283,7 @@
   },
   "camera": {
     "permissionTitle": "Autorizzazione della fotocamera richiesta",
-    "permissionMessage": "PocketPal ha bisogno dell'accesso alla fotocamera per analizzare le immagini",
+    "permissionMessage": "Kat-IA ha bisogno dell'accesso alla fotocamera per analizzare le immagini",
     "requestingPermission": "Richiesta dell'autorizzazione alla fotocamera...",
     "noDevice": "Nessuna fotocamera trovata",
     "errorTitle": "Errore della fotocamera",
@@ -1297,7 +1297,7 @@
   },
   "video": {
     "permissionTitle": "Autorizzazione della fotocamera richiesta",
-    "permissionMessage": "PocketPal ha bisogno dell'accesso alla fotocamera per l'analisi video",
+    "permissionMessage": "Kat-IA ha bisogno dell'accesso alla fotocamera per l'analisi video",
     "requestingPermission": "Richiesta dell'autorizzazione alla fotocamera...",
     "noDevice": "Nessuna fotocamera trovata",
     "errorTitle": "Errore della fotocamera",
@@ -1568,7 +1568,7 @@
     "notSet": "Non impostata",
     "previewButton": "Anteprima",
     "stopPreviewButton": "Interrompi l'anteprima",
-    "speakingNotificationTitle": "PocketPal sta parlando",
+    "speakingNotificationTitle": "Kat-IA sta parlando",
     "speakingNotificationStop": "Ferma",
     "speakingNotificationChannel": "Sintesi vocale",
     "voicesTitle": "Voci",
@@ -1760,7 +1760,7 @@
     "continueAnywayCta": "Continua comunque",
     "chooseSmallerModelCta": "Scegli un modello più piccolo",
     "startLabel": "Avvia la modalità vocale",
-    "startLockedLabel": "Voce a mani libere, PocketPal Plus",
+    "startLockedLabel": "Voce a mani libere, Kat-IA Plus",
     "startLockedHint": "Apre una breve anteprima. Scrittura e dettatura restano gratuite.",
     "teaserTitle": "La conversazione vocale è una funzione Plus",
     "teaserBody": "Parla a mani libere. Risponde ad alta voce.",
@@ -1772,14 +1772,14 @@
     "skip": "Salta",
     "skipForNow": "Salta per ora",
     "splash": {
-      "brand": "PocketPal"
+      "brand": "Kat-IA"
     },
     "screen1": {
       "title": "Conosci i tuoi Pal.",
       "titleAccent": "Pal.",
       "body": "Piccoli amici intelligenti che vivono dentro il tuo telefono.\nPreparamo tutto: ci vorrà un minuto.",
       "cta": "Fammi vedere",
-      "eyebrow": "Benvenuto in PocketPal"
+      "eyebrow": "Benvenuto in Kat-IA"
     },
     "screen2": {
       "title": "Sempre,\nOvunque.",
@@ -1866,11 +1866,11 @@
     "retry": "Riprova"
   },
   "plus": {
-    "eyebrow": "PocketPal Plus",
+    "eyebrow": "Kat-IA Plus",
     "headline": "Porta l'IA locale più lontano.",
-    "subline": "Plus mantiene PocketPal gratuito e open source. Le funzioni extra sono il nostro modo di ringraziarti.",
-    "unsupportedSubline": "Le funzioni Plus non funzionano ancora su questo telefono. Puoi comunque sostenere PocketPal.",
-    "thanksHeadline": "Grazie per far andare avanti PocketPal.",
+    "subline": "Plus mantiene Kat-IA gratuito e open source. Le funzioni extra sono il nostro modo di ringraziarti.",
+    "unsupportedSubline": "Le funzioni Plus non funzionano ancora su questo telefono. Puoi comunque sostenere Kat-IA.",
+    "thanksHeadline": "Grazie per far andare avanti Kat-IA.",
     "thanksSubline": "Plus è sbloccato su questo dispositivo.",
     "features": {
       "handsFreeVoice": "Voce a mani libere",
@@ -1906,7 +1906,7 @@
     "noPurchaseFound": "Nessun acquisto di Plus trovato.",
     "restoreFailed": "Impossibile raggiungere lo store. Riprova.",
     "sidebar": {
-      "title": "PocketPal Plus",
+      "title": "Kat-IA Plus",
       "unlocked": "Sbloccato",
       "subtitleOne": "{{first}}",
       "subtitleTwo": "{{first}}, {{second}}",
