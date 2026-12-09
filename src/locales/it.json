@@ -62,10 +62,10 @@
     "physicalBatchSize": "Dimensione fisica del batch",
     "physicalBatchSizeDescription": "Dimensione fisica del batch: {{physicalBatchSize}}{{effectivePhysicalBatch}}",
     "cpuThreads": "Thread CPU",
+    "cpuThreadsDescription": "Utilizzo di {{threads}} thread su {{maxThreads}} disponibili",
     "imageMaxTokens": "Token massimi per l'immagine",
     "imageMaxTokensDescription": "Numero massimo di token per l'elaborazione dell'immagine: {{tokens}}{{effectiveTokens}} (più basso = maggiore velocità, minor dettaglio)",
     "flashAttention": "Flash Attention",
-    "cpuThreadsDescription": "Utilizzo di {{threads}} thread su {{maxThreads}} disponibili",
     "flashAttentionDescription": "Attiva Flash Attention per un'elaborazione più rapida",
     "flashAttentionIOSDescription": "Attenzione efficiente in memoria (attivata automaticamente su Metal)",
     "flashAttentionAndroidDescription": "Deve essere disattivata per il salvataggio/caricamento dello stato OpenCL",
@@ -89,8 +89,6 @@
     "useMmapFalseDescription": "Si consiglia di disabilitarla quando il repacking dei pesi è attivo, per evitare di raddoppiare l'uso di memoria",
     "weightRepacking": "Attiva il repacking dei pesi",
     "weightRepackingDescription": "Elaborazione del prompt più rapida con un sovraccarico di memoria minimo quando la mappatura della memoria è disabilitata. La generazione dei token non è influenzata.",
-    "ttsAvailability": "Sintesi vocale",
-    "ttsAvailabilityDescription": "Legge ad alta voce le risposte dell'assistente.",
     "speculativeDecoding": "Decodifica speculativa",
     "speculativeDecodingDescription": "Usa un piccolo modello draft (o un modello MTP integrato) per prevedere i token e velocizzare la generazione. Sperimentale.",
     "speculativeNotMTPCapable": "Il modello attivo non supporta la decodifica speculativa e non è abbinato alcun draft compatibile, quindi per esso resta disattivata senza alcun effetto. Viene applicata automaticamente ai modelli compatibili.",
@@ -101,6 +99,1818 @@
     "speculativeDraftModelIgnoredIncompatible": "Questo draft non è compatibile con il modello attivo, quindi viene ignorato.",
     "speculativeDraftModelIgnoredNotCapable": "Questo modello non contiene layer draft, quindi non può essere usato come modello draft.",
     "speculativeDraftKeyCacheType": "Tipo di cache delle chiavi del draft",
-    "speculativeDraftValueCacheType": "Tipo di cache dei valori del draft"
+    "speculativeDraftValueCacheType": "Tipo di cache dei valori del draft",
+    "speculativeDraftNGpuLayers": "Livelli GPU del draft",
+    "speculativeDraftNGpuLayersDescription": "Numero di livelli del modello draft da scaricare sulla GPU.",
+    "speculativeDraftCacheTypeInactiveDescription": "Si applica quando parte la decodifica speculativa.",
+    "ttsAvailability": "Sintesi vocale",
+    "ttsAvailabilityDescription": "Legge ad alta voce le risposte dell'assistente.",
+    "ttsAvailabilityLowMemoryWarning": "La memoria del tuo dispositivo è scarsa: potrebbe non funzionare in modo affidabile.",
+    "modelLoadingSettings": "Impostazioni di caricamento del modello",
+    "autoOffloadLoad": "Rilascio/caricamento automatico",
+    "autoOffloadLoadDescription": "Rilascia il modello quando l'app è in background.",
+    "autoNavigateToChat": "Vai automaticamente alla chat",
+    "autoNavigateToChatDescription": "Vai alla chat quando inizia il caricamento.",
+    "appSettings": "Impostazioni dell'app",
+    "language": "Lingua",
+    "languageSheetTitle": "Lingua",
+    "languageSearchPlaceholder": "Cerca lingue",
+    "darkMode": "Modalità scura",
+    "displayMemoryUsage": "Mostra uso della memoria",
+    "displayMemoryUsageDescription": "Mostra l'uso della memoria nella pagina della chat.",
+    "exportOptions": "Opzioni di esportazione",
+    "exportLegacyChats": "Esporta chat precedenti",
+    "exportLegacyChatsDescription": "Usalo se la migrazione non è riuscita o se devi recuperare vecchie sessioni di chat.",
+    "exportButton": "Esporta",
+    "importChats": "Importa sessioni di chat",
+    "importChatsDescription": "Importa sessioni di chat da un file JSON (esportato).",
+    "importButton": "Importa",
+    "importSuccess": "Sessioni di chat importate con successo: {{count}}.",
+    "importError": "Importazione delle sessioni di chat non riuscita. Controlla il formato del file.",
+    "internetSearch": {
+      "title": "Ricerca su Internet",
+      "description": "Permetti ai Pal di cercare sul web con i loro strumenti. Usa la tua chiave API: PocketPal non conserva mai le tue chiavi e non instrada le tue ricerche.",
+      "providerLabel": "Motore di ricerca",
+      "providerGated": "In arrivo",
+      "keyLabel": "Chiave API",
+      "keyIsSet": "Chiave impostata per {{provider}}.",
+      "keyNotSet": "Nessuna chiave impostata per {{provider}}.",
+      "keyOptional": "Per {{provider}} non serve una chiave. Aggiungine una per avere limiti più alti.",
+      "setKeyButton": "Imposta chiave",
+      "updateKeyButton": "Aggiorna chiave",
+      "clearKeyButton": "Cancella chiave",
+      "keyInputPlaceholder": "Incolla la tua chiave API di {{provider}}",
+      "keyUpdateError": "Impossibile aggiornare la chiave. Riprova.",
+      "showKeyAccessibilityLabel": "Mostra chiave API",
+      "hideKeyAccessibilityLabel": "Nascondi chiave API",
+      "resultCountLabel": "Risultati per ricerca",
+      "resultCountDescription": "Meno risultati lasciano più spazio nel contesto del modello.",
+      "consentTitle": "Le ricerche escono dal tuo dispositivo",
+      "consentDescription": "Quando un Pal cerca sul web, la tua query viene inviata al provider selezionato tramite Internet. Quando un Pal legge una pagina, l'URL e il contenuto della pagina possono invece essere inviati a un servizio di lettura predefinito (r.jina.ai) se il provider selezionato non ha un lettore nativo. Le chiavi e le query non vengono mai inviate a PocketPal.",
+      "consentAccept": "Ho capito",
+      "consentRequired": "Accetta l'informativa qui sopra per impostare una chiave e attivare la ricerca.",
+      "consentGivenTitle": "La ricerca sul web è attiva",
+      "consentGivenDescription": "Query e letture di pagine possono uscire dal tuo dispositivo come descritto sopra.",
+      "consentRevoke": "Revoca"
+    },
+    "apiSettingsTitle": "Impostazioni API",
+    "huggingFaceTokenLabel": "Token di Hugging Face",
+    "tokenIsSetDescription": "Il token è impostato. Necessario per accedere ai modelli ad accesso limitato.",
+    "setTokenDescription": "Imposta un token per accedere ai modelli ad accesso limitato di Hugging Face.",
+    "setTokenButton": "Imposta token",
+    "useHfTokenLabel": "Usa token HF",
+    "useHfTokenDescription": "Attivalo per usare il token nelle richieste API. Disattivalo se il token causa problemi di autenticazione.",
+    "cacheStorageTitle": "Cache e archiviazione",
+    "clearPalCaches": "Svuota cache delle scorciatoie",
+    "clearPalCachesDescription": "Svuota i dati in cache usati per velocizzare le scorciatoie. Non influisce sui tuoi Pal né sulla cronologia delle chat.",
+    "clearCachesButton": "Svuota cache",
+    "clearCachesConfirmTitle": "Svuotare la cache delle scorciatoie?",
+    "clearCachesConfirmMessage": "Verranno cancellati tutti i dati di sessione in cache ({{fileCount}} file, {{size}}). Le scorciatoie potrebbero essere più lente al primo uso dopo lo svuotamento. Non influisce sui tuoi Pal né sulla cronologia delle chat.",
+    "clearCachesSuccess": "File di cache svuotati con successo: {{count}}.",
+    "clearCachesError": "Impossibile svuotare la cache. Riprova.",
+    "noCachesToClear": "Nessuna cache da svuotare.",
+    "serverName": "Nome del server",
+    "serverUrl": "URL del server",
+    "serverUrlPlaceholder": "es. http://192.168.1.100:1234",
+    "scanServerQr": "Scansiona il codice QR del server",
+    "scanQrPermissionMessage": "Consenti l'accesso alla fotocamera per scansionare il codice QR di un server. Puoi anche digitare l'indirizzo.",
+    "scanQrNotServer": "Non è un indirizzo di server",
+    "scanQrUnavailable": "Impossibile scansionare qui. Digita invece l'indirizzo del server.",
+    "scanQrNotReady": "Lo scanner si sta preparando. Puoi anche digitare l'indirizzo.",
+    "requestTimeout": "Timeout della richiesta (secondi)",
+    "requestTimeoutPlaceholder": "Facoltativo: lascia vuoto per il valore predefinito",
+    "requestTimeoutHelp": "Attesa massima per la risposta di un server lento. Lascia vuoto per il valore predefinito.",
+    "serverType": "Tipo di server",
+    "serverTypeHelp": "Rilevato automaticamente; modificalo se è sbagliato.",
+    "apiKey": "Chiave API",
+    "apiKeyPlaceholder": "Facoltativo: necessario per OpenAI/Groq",
+    "apiKeyDescription": "Salvata in modo sicuro sul dispositivo.",
+    "remoteModel": "Remoto",
+    "remotePrivacyNotice": "I messaggi inviati a server remoti escono dal tuo dispositivo. Collegati solo a server di cui ti fidi.",
+    "remoteIndicator": "Remoto",
+    "serverUrlRequired": "L'URL del server è obbligatorio",
+    "serverUrlInvalid": "Formato URL non valido",
+    "serverUrlHttpWarning": "iOS richiede HTTPS per i server non locali. Usa https:// o un indirizzo di rete locale.",
+    "addRemoteModel": "Aggiungi modello remoto",
+    "yourServers": "I tuoi server",
+    "orConnectNewServer": "oppure collega un nuovo server",
+    "selectModel": "Seleziona modello",
+    "addModel": "Aggiungi modello",
+    "connected": "Connesso",
+    "connectionFailed": "Connessione non riuscita: {{error}}",
+    "connecting": "Connessione in corso...",
+    "noModelsAvailable": "Nessun modello disponibile su questo server.",
+    "alreadyAdded": "Già aggiunto",
+    "connectedServers": "Server connessi",
+    "modelsCount": "{{count}} modelli",
+    "serverDetails": "Dettagli del server",
+    "modelsUsingServer": "Modelli che usano questo server:",
+    "saveChanges": "Salva modifiche",
+    "removeServer": "Rimuovi server",
+    "removeServerMessage": "Rimuovere {{serverName}} e i suoi {{count}} modelli?",
+    "removeRemoteModel": "Rimuovere {{modelName}} ({{serverName}})?",
+    "retryConnection": "Riprova",
+    "enterUrlManually": "Inserisci l'URL manualmente",
+    "manageServers": "Gestisci server",
+    "routerModels": {
+      "cancel": "Annulla",
+      "unloading": "Rilascio in corso…",
+      "stateLoading": "Caricamento",
+      "stateLoaded": "Caricato",
+      "loadingPercent": "Caricamento, {{percent}} percento",
+      "unloadModel": "Rilascia {{model}}",
+      "cancelLoadingModel": "Annulla il caricamento di {{model}}",
+      "loadFailed": "Questo modello non si è caricato.",
+      "unloadNotReleased": "Il server non ha rilasciato questo modello.",
+      "serverUnreachable": "Impossibile raggiungere questo server.",
+      "waitStopped": "Attesa del modello interrotta.",
+      "failureWithServerWords": "{{label}}\n\n“{{message}}”",
+      "dismiss": "Ignora",
+      "unloadBoundTitle": "Rilasciare questo modello?",
+      "unloadBoundBody": "Questa chat lo sta usando. Verrà caricato di nuovo quando invierai il prossimo messaggio.",
+      "unloadBoundConfirm": "Rilascia"
+    },
+    "purchases": {
+      "title": "Acquisti",
+      "statusOwned": "Acquistato",
+      "statusUnlocking": "Sblocco in corso",
+      "link": "Accedi per usarlo su altri dispositivi"
+    },
+    "account": {
+      "title": "Account",
+      "deleteAccount": "Elimina account",
+      "confirmTitle": "Eliminare l'account?",
+      "confirmMessage": "Questo elimina definitivamente il tuo account PalsHub e la sua libreria. I Pal acquistati tramite App Store o Google Play restano ripristinabili su questo dispositivo con il tuo account dello store. I registri degli acquisti vengono conservati in forma anonima per motivi legali.",
+      "confirmWithoutApple": "Impossibile confermare con Apple. Eliminare comunque l'account?",
+      "deleted": "Il tuo account è stato eliminato.",
+      "signInAgain": "Accedi di nuovo",
+      "creatorSupport": "Gli account creatore vengono eliminati dal nostro team di assistenza: {{contact}}",
+      "failed": "Impossibile eliminare, riprova"
+    },
+    "localApiServer": {
+      "title": "Server API locale",
+      "enable": "Servi il modello caricato",
+      "enableDescription": "Permette ad altre app di usare il modello caricato tramite un'API compatibile con OpenAI. Le richieste aspettano il loro turno insieme alle tue chat.",
+      "starting": "Avvio…",
+      "url": "URL del server",
+      "copyUrl": "Copia URL",
+      "servedModel": "Serve {{model}}",
+      "noModel": "Nessun modello caricato. Le richieste falliscono finché non ne carichi uno.",
+      "port": "Porta",
+      "portInvalid": "Usa una porta da 1024 a 65535",
+      "lan": "Consenti altri dispositivi sulla rete",
+      "lanWarning": "Il server è raggiungibile su ogni rete a cui è collegato questo telefono: Wi-Fi, dati mobili, hotspot e VPN. Imposta una chiave API per limitare chi può usarlo.",
+      "notOnWifi": "Non sei sul Wi-Fi, quindi non viene mostrato alcun URL di rete.",
+      "apiKey": "Chiave API",
+      "apiKeySet": "Le richieste devono inviare questa chiave",
+      "apiKeyNotSet": "Nessuna chiave: qualsiasi app che raggiunge il server può usarlo, tranne le pagine del browser.",
+      "setApiKey": "Imposta chiave",
+      "clearApiKey": "Cancella chiave",
+      "apiKeyPlaceholder": "Inserisci una chiave API",
+      "stopToEdit": "Spegni il server per modificare queste impostazioni.",
+      "lockedHint": "Funzione Plus. Apre i dettagli.",
+      "teaserTitle": "Il server API locale è una funzione Plus",
+      "teaserBody": "Permetti ad altre app di usare il modello caricato su questo telefono.",
+      "teaserGetPlus": "Passa a Plus",
+      "teaserNotNow": "Non ora",
+      "errors": {
+        "portInUse": "La porta {{port}} è già in uso. Spegni il server e scegli un'altra porta.",
+        "listenFailed": "Impossibile avviare il server. Spegnilo e riaccendilo, oppure scegli un'altra porta.",
+        "stoppedListening": "Il server si è fermato in modo imprevisto. Spegnilo e riaccendilo.",
+        "keyUnavailable": "Impossibile leggere la chiave API. Sblocca il telefono, poi spegni e riaccendi il server."
+      }
+    }
+  },
+  "memory": {
+    "shortWarning": "Avviso di memoria",
+    "multimodalWarning": "Questo dispositivo potrebbe non avere risorse sufficienti per i modelli multimodali.",
+    "memoryTight": "Memoria al limite",
+    "lowMemory": "Memoria insufficiente",
+    "memoryDetailMessage": "Questo modello richiede ~{{needed}}, ma si stima che solo ~{{available}} siano utilizzabili. Le stime migliorano man mano che usi l'app.",
+    "estimatedMemory": "Memoria stimata: ~{{size}}",
+    "alerts": {
+      "memoryWarningTitle": "Avviso di memoria",
+      "memoryWarningMessage": "Questo modello potrebbe superare la memoria disponibile e causare instabilità. Continuare il caricamento?",
+      "multimodalWarningTitle": "Avviso sulle prestazioni del dispositivo",
+      "multimodalWarningMessage": "Questo dispositivo potrebbe non avere risorse sufficienti per i modelli multimodali. Il caricamento potrebbe causare instabilità. Continuare comunque?",
+      "combinedWarningTitle": "Avviso sulle prestazioni",
+      "combinedWarningMessage": "Questo modello potrebbe superare la memoria disponibile e questo dispositivo potrebbe non avere risorse sufficienti per i modelli multimodali. Il caricamento potrebbe causare instabilità. Continuare comunque?",
+      "cancel": "Annulla",
+      "continue": "Continua"
+    }
+  },
+  "storage": {
+    "checkFailed": "Controllo dello spazio di archiviazione non riuscito",
+    "lowStorage": "Spazio quasi esaurito! Modello {{modelSize}} > {{freeSpace}} liberi"
+  },
+  "generation": {
+    "modelNotInitialized": "Contesto del modello non inizializzato",
+    "failedToGenerate": "Generazione dell'output non riuscita"
+  },
+  "models": {
+    "fileManagement": {
+      "fileAlreadyExists": "Il file esiste già",
+      "fileAlreadyExistsMessage": "Esiste già un file con questo nome. Cosa vuoi fare?",
+      "replace": "Sostituisci",
+      "keepBoth": "Mantieni entrambi",
+      "copyingModel": "Copia del file del modello in corso...",
+      "copyFailed": "Copia del file del modello non riuscita"
+    },
+    "labels": {
+      "localModel": "Locale",
+      "hfModel": "HF",
+      "unknownGroup": "Sconosciuto",
+      "availableToUse": "Pronto all'uso",
+      "availableToDownload": "Disponibile per il download",
+      "useAddButtonForMore": "Usa il pulsante + per trovare altri modelli"
+    },
+    "vision": "Visione",
+    "mmproj": "Proiettore",
+    "multimodal": {
+      "settings": "Impostazioni multimodali",
+      "projectionModels": "Modelli di proiezione",
+      "noCompatibleModels": "Nessun modello di proiezione compatibile trovato",
+      "noProjectionModels": "Nessun modello di proiezione disponibile",
+      "selected": "Selezionato",
+      "select": "Seleziona",
+      "download": "Scarica",
+      "projectionNeededTitle": "Serve un modello di proiezione",
+      "projectionNeededMessage": "Questo modello richiede un modello di proiezione per le funzioni multimodali.",
+      "projectionMissingWarning": "Modello di proiezione mancante",
+      "projectionMissingShort": "Proiezione mancante",
+      "reloadModelTitle": "Ricarica il modello",
+      "reloadModelMessage": "Il modello deve essere ricaricato per applicare il nuovo modello di proiezione. Vuoi ricaricarlo ora?",
+      "reload": "Ricarica",
+      "deleteProjectionTitle": "Elimina il modello di proiezione",
+      "deleteProjectionMessage": "Vuoi davvero eliminare questo modello di proiezione?",
+      "cannotDeleteTitle": "Impossibile eliminare",
+      "visionControls": {
+        "enableVision": "Attiva le funzioni di visione",
+        "disableVision": "Disattiva le funzioni di visione",
+        "visionEnabled": "Visione attiva",
+        "visionDisabled": "Visione disattivata",
+        "textOnlyMode": "Solo testo",
+        "visionMode": "Visione attiva",
+        "downloadWithVision": "Scarica con la visione",
+        "downloadTextOnly": "Scarica solo testo",
+        "visionToggleDescription": "Attiva l'elaborazione delle immagini",
+        "projectionModelSize": "+{{size}} per il modello di proiezione",
+        "visionModeDescription": "Elabora immagini e testo",
+        "textOnlyModeDescription": "Elabora solo testo",
+        "includesVisionCapability": "Include la funzione di visione",
+        "requiresProjectionModel": "Scarica prima un modello di proiezione compatibile"
+      },
+      "cannotDeleteActive": "Questo modello di proiezione è attualmente attivo.",
+      "cannotDeleteInUse": "Questo modello di proiezione è usato dai modelli LLM scaricati:",
+      "dependentModels": "Modelli dipendenti:",
+      "visionWillBeDisabled": "Le funzioni di visione verranno disattivate per questi modelli."
+    },
+    "buttons": {
+      "addFromHuggingFace": "Aggiungi da Hugging Face",
+      "addLocalModel": "Aggiungi modello locale",
+      "reset": "Reimposta"
+    },
+    "modelsHeaderRight": {
+      "menuTitleHf": "Modelli di Hugging Face",
+      "menuTitleDownloaded": "Modelli scaricati",
+      "menuTitleGrouped": "Raggruppa per tipo di modello",
+      "menuTitleReset": "Reimposta elenco dei modelli"
+    },
+    "modelsResetDialog": {
+      "proceedWithReset": "Procedi con la reimpostazione",
+      "confirmReset": "Conferma reimpostazione"
+    },
+    "chatTemplate": {
+      "label": "Template di chat di base:"
+    },
+    "details": {
+      "title": "File GGUF disponibili"
+    },
+    "modelFile": {
+      "alerts": {
+        "cannotRemoveTitle": "Impossibile rimuovere",
+        "modelPreset": "Il modello è predefinito.",
+        "downloadedFirst": "Il modello è scaricato. Elimina prima il file.",
+        "removeTitle": "Rimuovi modello",
+        "removeMessage": "Vuoi davvero rimuovere questo modello dall'elenco?",
+        "removeError": "Rimozione del modello non riuscita.",
+        "alreadyDownloadedTitle": "Modello già scaricato",
+        "alreadyDownloadedMessage": "Il modello è già scaricato.",
+        "deleteTitle": "Elimina modello",
+        "deleteMessage": "Vuoi davvero eliminare questo modello scaricato?"
+      },
+      "buttons": {
+        "remove": "Rimuovi"
+      },
+      "warnings": {
+        "storage": {
+          "message": "Spazio di archiviazione insufficiente.",
+          "shortMessage": "Spazio quasi esaurito"
+        },
+        "memory": {
+          "message": "La dimensione del modello è vicina o supera la memoria totale del dispositivo. Potrebbe causare comportamenti imprevisti."
+        },
+        "legacy": {
+          "message": "Formato di quantizzazione obsoleto: il modello potrebbe non funzionare.",
+          "shortMessage": "Quantizzazione obsoleta"
+        },
+        "multiple": "{{count}} avvisi"
+      },
+      "labels": {
+        "downloadSpeed": "{{speed}}"
+      }
+    },
+    "search": {
+      "noResults": "Nessun modello trovato",
+      "loadingMore": "Caricamento di altri...",
+      "searchPlaceholder": "Cerca modelli su Hugging Face",
+      "modelUpdatedLong": "Aggiornato {{time}} fa",
+      "modelUpdatedShort": "{{time}} fa",
+      "modelUpdatedJustNowLong": "Aggiornato proprio ora",
+      "modelUpdatedJustNowShort": "proprio ora",
+      "errorOccurred": "Impossibile caricare i modelli. Riprova.",
+      "filters": {
+        "author": "Autore",
+        "authorPlaceholder": "Filtra per autore...",
+        "sortBy": "Ordina per",
+        "clearFilters": "Cancella filtri",
+        "showFilters": "Mostra filtri",
+        "hideFilters": "Nascondi filtri",
+        "sortRelevance": "Pertinenza",
+        "sortDownloads": "Download",
+        "sortRecent": "Aggiornati di recente",
+        "sortLikes": "Più apprezzati"
+      }
+    },
+    "hubRun": {
+      "title": "Scarica il modello",
+      "resolving": "Caricamento dei dettagli del modello…",
+      "cancel": "Annulla",
+      "retry": "Riprova",
+      "invalidLinkTitle": "Link non valido",
+      "invalidLinkMessage": "Questo link di Hugging Face manca o contiene un modello o un file non valido.",
+      "resolveError": "Impossibile caricare i dettagli del modello. Controlla la connessione e riprova."
+    },
+    "modelCard": {
+      "alerts": {
+        "deleteTitle": "Elimina modello",
+        "deleteMessage": "Vuoi davvero eliminare questo modello scaricato?",
+        "removeTitle": "Rimuovi modello",
+        "removeMessage": "Vuoi davvero rimuovere questo modello dall'elenco?"
+      },
+      "buttons": {
+        "settings": "Impostazioni",
+        "download": "Scarica",
+        "remove": "Rimuovi",
+        "load": "Carica",
+        "offload": "Rilascia"
+      },
+      "labels": {
+        "skills": "Abilità: ",
+        "vision": "Visione",
+        "visionSupported": "Supportata",
+        "visionNotSupported": "Non supportata",
+        "visionUnknown": "Sconosciuto",
+        "capabilities": "capacità.",
+        "modelName": "Nome del modello",
+        "contextLength": "Lunghezza del contesto",
+        "architecture": "Architettura",
+        "author": "Autore",
+        "requiresProjectionModel": "Richiede un modello di proiezione",
+        "downloadProjectionModel": "Scarica il modello di proiezione",
+        "viewModelCardOnHuggingFace": "Vedi la scheda del modello su Hugging Face",
+        "draftOnlyReason": "Modello solo draft. Sceglilo in Impostazioni → Decodifica speculativa."
+      },
+      "projectorOffer": {
+        "rowTitle": "La visione richiede il suo modello di proiezione",
+        "download": "Scarica",
+        "downloading": "Download del modello di proiezione · {{progress}}%",
+        "a11yWithSize": "Scarica il modello di proiezione, {{size}}"
+      },
+      "accessibility": {
+        "expandDetails": "Espandi i dettagli",
+        "collapseDetails": "Comprimi i dettagli",
+        "memoryWarning": "Avviso di memoria",
+        "integrityWarning": "Avviso di integrità",
+        "downloadProgress": "Avanzamento del download",
+        "loadingIndicator": "Caricamento",
+        "loadButton": "Carica il modello",
+        "offloadButton": "Rilascia il modello",
+        "downloadButton": "Scarica il modello",
+        "settingsButton": "Impostazioni del modello",
+        "deleteButton": "Elimina il modello",
+        "removeButton": "Rimuovi il modello",
+        "expandDetailsButton": "Espandi i dettagli del modello",
+        "memoryWarningButton": "Mostra i dettagli dell'avviso di memoria",
+        "integrityWarningButton": "Mostra i dettagli dell'avviso di integrità",
+        "memoryWarningSnackbar": "Notifica di avviso di memoria"
+      }
+    },
+    "modelSettings": {
+      "template": {
+        "label": "Template:",
+        "editButton": "Modifica",
+        "dialogTitle": "Modifica il template di chat",
+        "note1": "Nota: cambiare il template può alterare BOS, EOS e il prompt di sistema.",
+        "note2": "Usa Nunjucks. Lascia vuoto per usare il template del modello.",
+        "placeholder": "Inserisci qui il tuo template di chat...",
+        "closeButton": "Chiudi"
+      },
+      "stopWords": {
+        "label": "PAROLE DI STOP",
+        "placeholder": "Aggiungi una nuova stop word"
+      },
+      "tokenSettings": {
+        "bos": "BOS",
+        "eos": "EOS",
+        "addGenerationPrompt": "Aggiungi prompt di generazione",
+        "bosTokenPlaceholder": "Token BOS",
+        "eosTokenPlaceholder": "Token EOS",
+        "systemPrompt": "Prompt di sistema"
+      }
+    },
+    "modelDescription": {
+      "size": "Dimensione: ",
+      "parameters": "Parametri: ",
+      "separator": " | ",
+      "notAvailable": "N/D"
+    },
+    "modelCapabilities": {
+      "questionAnswering": "Domande e risposte",
+      "summarization": "Riassunto",
+      "reasoning": "Ragionamento",
+      "roleplay": "Gioco di ruolo",
+      "instructions": "Esecuzione di istruzioni",
+      "code": "Generazione di codice",
+      "math": "Risoluzione di problemi matematici",
+      "multilingual": "Multilingue",
+      "rewriting": "Riscrittura",
+      "creativity": "Scrittura creativa",
+      "vision": "Visione",
+      "mtp": "Speculativo (MTP)",
+      "mtpDraft": "Bozza speculativa"
+    }
+  },
+  "completionParams": {
+    "include_thinking_in_context": "Includi le parti di pensiero/ragionamento dell'IA nel contesto inviato al modello. Disattivarlo può far risparmiare spazio nel contesto. Potrebbe influire sulle prestazioni.",
+    "jinja": "Attiva i template Jinja per la formattazione della chat. Se attivo, usa l'elaborazione dei template di chat basata su Jinja per una migliore compatibilità con i modelli moderni.",
+    "grammar": "Applica regole grammaticali specifiche per garantire che il testo generato segua una struttura o un formato particolare",
+    "stop": "Definisci frasi specifiche che interrompono la generazione del testo",
+    "n_predict": "Numero massimo di token da generare. Imposta Illimitato per nessun limite, oppure Personalizzato per indicare un valore.",
+    "n_probs": "Mostra i punteggi di probabilità delle parole alternative.",
+    "top_k": "Controlla la creatività limitando le scelte di parole alle K opzioni più probabili. Valori più bassi rendono le risposte più mirate",
+    "top_p": "Bilancia creatività e coerenza. Valori più alti (vicini a 1,0) permettono risposte più creative ma potenzialmente meno mirate",
+    "min_p": "La probabilità minima perché un token venga considerato. Filtra le parole improbabili per ridurre risposte insensate o fuori contesto",
+    "temperature": "Controlla creatività e prevedibilità. Valori più alti rendono le risposte più creative ma meno mirate",
+    "penalty_last_n": "Quanto indietro controllare le ripetizioni. Valori più grandi aiutano a evitare ripetizioni a lungo termine",
+    "penalty_repeat": "Scoraggia la ripetizione delle parole. Valori più alti fanno usare un linguaggio più vario",
+    "penalty_freq": "Penalizza le parole usate troppo. Valori più alti incoraggiano un vocabolario più ampio",
+    "penalty_present": "Riduce la ripetizione di temi e idee. Valori più alti incoraggiano contenuti più diversificati",
+    "mirostat": "Attiva il controllo avanzato della creatività delle risposte. Imposta 1 o 2 (più fluido) per regolazioni intelligenti, in tempo reale, di casualità e coerenza.",
+    "mirostat_tau": "Imposta il livello di creatività obiettivo per Mirostat. Valori più alti permettono risposte più varie e fantasiose, mentre valori più bassi garantiscono output più mirati.",
+    "mirostat_eta": "Quanto velocemente Mirostat regola la creatività. Valori più alti significano regolazioni più rapide",
+    "dry_multiplier": "Intensità della funzione DRY (Don't Repeat Yourself, non ripeterti). Valori più alti prevengono con forza la ripetizione",
+    "dry_base": "Penalità base per la ripetizione in modalità DRY. Valori più alti sono più aggressivi nel prevenire la ripetizione",
+    "dry_allowed_length": "Quante parole possono ripetersi prima che scatti la penalità DRY",
+    "dry_penalty_last_n": "Quanto indietro cercare ripetizioni in modalità DRY",
+    "dry_sequence_breakers": "Simboli che azzerano il controllo delle ripetizioni in modalità DRY",
+    "ignore_eos": "Continua a generare anche se il modello vuole fermarsi. Utile per forzare risposte più lunghe",
+    "logit_bias": "Influenza la probabilità che parole specifiche compaiano nella risposta",
+    "seed": "Imposta il seme del generatore di numeri casuali. Utile per ottenere risultati riproducibili",
+    "xtc_probability": "Imposta la probabilità di rimozione dei token tramite il campionatore XTC. 0 significa disattivato",
+    "xtc_threshold": "Imposta una soglia minima di probabilità per i token da rimuovere tramite il campionatore XTC. (> 0,5 disattiva XTC)",
+    "typical_p": "Attiva il campionamento localmente tipico con il parametro p. 1,0 significa disattivato"
+  },
+  "about": {
+    "screenTitle": "Info sull'app",
+    "description": "Un'app che porta i modelli linguistici direttamente sul tuo telefono. Si basa su llama.cpp e llama.rn.",
+    "supportProject": "Sostieni il progetto",
+    "supportProjectDescription": "Se ti piace usare PocketPal AI, valuta di sostenere il progetto:",
+    "githubButton": "Metti una stella su GitHub",
+    "orBy": "oppure",
+    "versionCopiedTitle": "Versione copiata",
+    "versionCopiedDescription": "Le informazioni sulla versione sono state copiate negli appunti",
+    "tour": "Tour",
+    "tourDescription": "Rivedi le schermate di benvenuto per scoprire cosa offre PocketPal AI.",
+    "showIntroButton": "Mostra di nuovo l'introduzione",
+    "privacyPolicy": "Informativa sulla privacy",
+    "termsOfService": "Termini di servizio",
+    "openSourceNotices": "Avvisi sul software open source",
+    "phononNoticesCredit": "Modello vocale e voci Phonon di Gradium, con licenza Apache-2.0. Basato su Pocket TTS e sul codec Mimi di Kyutai."
+  },
+  "feedback": {
+    "title": "Invia feedback",
+    "description": "La tua opinione conta! Raccontaci come ti sta aiutando PocketPal AI e cosa possiamo fare per renderlo ancora più utile.",
+    "shareThoughtsButton": "Condividi i tuoi pensieri",
+    "useCase": {
+      "label": "Per cosa usi PocketPal AI?",
+      "placeholder": "es. riassunti, giochi di ruolo, ecc."
+    },
+    "featureRequests": {
+      "label": "Richiesta di funzioni",
+      "placeholder": "Quali funzioni vorresti vedere?"
+    },
+    "generalFeedback": {
+      "label": "Feedback generale",
+      "placeholder": "Condividi qualsiasi altro pensiero tu abbia."
+    },
+    "usageFrequency": {
+      "label": "Quanto spesso usi PocketPal AI? (Facoltativo)",
+      "options": {
+        "daily": "Ogni giorno",
+        "weekly": "Ogni settimana",
+        "monthly": "Ogni mese",
+        "rarely": "Raramente"
+      }
+    },
+    "email": {
+      "label": "Email di contatto (facoltativo)",
+      "placeholder": "Il tuo indirizzo email"
+    },
+    "submit": "Invia feedback",
+    "validation": {
+      "required": "Fornisci almeno un po' di feedback"
+    },
+    "success": "Grazie per il tuo feedback!",
+    "error": {
+      "general": "Errore nell'invio del feedback. Riprova."
+    }
+  },
+  "components": {
+    "attachmentButton": {
+      "attachmentButtonAccessibilityLabel": "Invia contenuti multimediali"
+    },
+    "bubble": {
+      "msPerToken": "{{value}}ms/token",
+      "tokensPerSec": "{{value}} token/sec",
+      "promptTokensPerSec": "{{value}} token del prompt/sec",
+      "cachedTokens": "{{value}} in cache",
+      "ttft": "{{value}}ms TTFT",
+      "draftAccepted": "draft: {{accepted}}/{{total}} ({{pct}}%)",
+      "interrupted": "Interrotto",
+      "truncated": "Troncato: probabilmente il contesto è pieno"
+    },
+    "exportUtils": {
+      "fileSaved": "File salvato",
+      "fileSavedMessage": "Il file è stato salvato nella cartella Download come {{filename}}",
+      "share": "Condividi",
+      "ok": "OK",
+      "shareError": "Errore di condivisione",
+      "shareErrorMessage": "Impossibile condividere il file. Riprova.",
+      "saveError": "Errore nel salvataggio in Download",
+      "saveOptions": "Opzioni di salvataggio",
+      "saveOptionsMessage": "Impossibile salvare direttamente in Download. Vuoi condividere il file?",
+      "cancel": "Annulla",
+      "shareContentErrorMessage": "Impossibile condividere il contenuto. Riprova.",
+      "exportError": "Errore di esportazione",
+      "exportErrorMessage": "Si è verificato un errore durante l'esportazione del file. Riprova.",
+      "permissionRequired": "Autorizzazione di archiviazione richiesta",
+      "permissionMessage": "Serve l'autorizzazione per salvare l'esportazione nella cartella Download.",
+      "permissionDenied": "Autorizzazione negata",
+      "permissionDeniedMessage": "Senza l'autorizzazione di archiviazione, la funzione di esportazione sarà disattivata.",
+      "continue": "Continua"
+    },
+    "thinkingBubble": {
+      "reasoning": "Ragionamento"
+    },
+    "messageMenuButton": {
+      "accessibilityLabel": "Altre azioni",
+      "openMenuAction": "Apri il menu del messaggio"
+    },
+    "markdownView": {
+      "selectionMenu": {
+        "copy": "Copia",
+        "copyAsMarkdown": "Copia come Markdown",
+        "copyImageUrl": "Copia URL dell'immagine",
+        "copyImageUrls": "Copia {{count}} URL di immagini"
+      },
+      "accessibility": {
+        "bulletPoint": "Elenco puntato",
+        "nestedBulletPoint": "Elenco puntato annidato",
+        "orderedItem": "Elemento dell'elenco {{n}}",
+        "nestedOrderedItem": "Elemento dell'elenco annidato {{n}}",
+        "quote": "Citazione",
+        "nestedQuote": "Citazione annidata",
+        "tableRow": "Riga {{n}}: {{content}}",
+        "rotorHeadings": "Titoli",
+        "rotorLinks": "Link",
+        "rotorImages": "Immagini"
+      }
+    },
+    "pendingIndicator": {
+      "preparingTool": "Preparazione dello strumento",
+      "buildingPage": "Creazione della pagina",
+      "calculating": "Calcolo in corso",
+      "lookingUpTime": "Ricerca dell'ora",
+      "stopping": "Arresto in corso…"
+    },
+    "toolMetrics": {
+      "tokens": "{{count}} token",
+      "elapsed": "{{seconds}}s"
+    },
+    "chatEmptyPlaceholder": {
+      "noModelsTitle": "Nessun modello disponibile",
+      "noModelsDescription": "Scarica un modello per iniziare a chattare con PocketPal",
+      "noModelsButton": "Scarica modello",
+      "activateModelTitle": "Attiva un modello per iniziare",
+      "activateModelDescription": "Seleziona il modello e scaricalo. Dopo il download, tocca Carica accanto al modello e inizia a chattare.",
+      "activateModelButton": "Seleziona modello",
+      "loading": "Caricamento...",
+      "gettingReadyTitle": "{{name}} si sta preparando",
+      "gettingReadyDescription": "Ti avviseremo appena il tuo Pal potrà chattare. Tocca il banner in alto per vedere a che punto è."
+    },
+    "chatInput": {
+      "inputPlaceholder": "Messaggio",
+      "thinkingToggle": {
+        "enableThinking": "Attiva la modalità pensiero",
+        "disableThinking": "Disattiva la modalità pensiero",
+        "thinkingEnabled": "Modalità pensiero attiva",
+        "thinkingDisabled": "Modalità pensiero disattivata",
+        "thinkText": "Pensa",
+        "cycleEffort": "Impegno di ragionamento: {{level}}. Tocca due volte per cambiare livello"
+      }
+    },
+    "contentReportSheet": {
+      "title": "Segnala contenuto",
+      "privacyNote": "Non inviamo alcun contenuto dei messaggi né dettagli della conversazione. Descrivi il problema specifico che hai riscontrato.",
+      "categoryLabel": "Categoria della segnalazione",
+      "selectCategory": "Seleziona una categoria",
+      "categories": {
+        "hate": "Incitamento all'odio",
+        "sexual": "Contenuti sessuali",
+        "selfHarm": "Autolesionismo",
+        "violence": "Violenza",
+        "other": "Altro"
+      },
+      "descriptionLabel": "Descrizione",
+      "descriptionPlaceholder": "Descrivi il problema con questo contenuto...",
+      "includeModelInfo": "Includi le informazioni sul modello",
+      "includeModelInfoDescription": "Includi il nome e l'identificativo del modello per aiutarci a indagare",
+      "noActiveModelNote": "Nessun modello è attualmente attivo",
+      "submit": "Invia segnalazione",
+      "validation": {
+        "title": "Informazioni mancanti",
+        "message": "Seleziona una categoria e fornisci una descrizione."
+      },
+      "success": {
+        "title": "Segnalazione inviata",
+        "message": "Grazie per la tua segnalazione. La esamineremo e prenderemo i provvedimenti opportuni."
+      },
+      "error": {
+        "title": "Segnalazione non riuscita",
+        "message": "Invio della segnalazione non riuscito. Riprova."
+      }
+    },
+    "modelErrorReportSheet": {
+      "title": "Segnala un problema di caricamento del modello",
+      "privacyNote": "Aiutaci a migliorare PocketPal condividendo i dettagli su questo errore. Controlla qui sotto cosa verrà condiviso: puoi deselezionare gli elementi che preferisci non includere.",
+      "errorMessage": "Messaggio di errore",
+      "modelInfo": "Informazioni sul modello",
+      "modelName": "Nome",
+      "modelSource": "Origine",
+      "modelSize": "Dimensione",
+      "contextParams": "Parametri del contesto",
+      "deviceInfo": "Informazioni sul dispositivo",
+      "deviceModel": "Dispositivo",
+      "osVersion": "SO",
+      "memoryInfo": "Memoria",
+      "cpuArchitecture": "CPU",
+      "isEmulator": "Emulatore",
+      "additionalInfoLabel": "Contesto aggiuntivo (facoltativo)",
+      "additionalInfoPlaceholder": "Eventuali dettagli aggiuntivi che potrebbero aiutarci a capire il problema...",
+      "submit": "Invia segnalazione",
+      "success": {
+        "title": "Segnalazione inviata",
+        "message": "Grazie per averci aiutato a migliorare PocketPal. La tua segnalazione ci aiuterà a risolvere questo problema."
+      },
+      "error": {
+        "title": "Segnalazione non riuscita",
+        "message": "Invio della segnalazione non riuscito. Riprova più tardi."
+      }
+    },
+    "completionSettings": {
+      "serverDefault": "predefinito del server",
+      "usingServerDefault": "Uso il predefinito del server: {{value}}",
+      "usingServerDefaultUnreported": "Uso il predefinito del server (non comunicato)",
+      "resetToServerDefault": "Predefinito del server: {{value}} · Reimposta",
+      "resetToServerDefaultAccessibilityLabel": "Reimposta {{name}} al predefinito del server, {{value}}"
+    },
+    "chatGenerationSettingsSheet": {
+      "invalidValues": "Valori non validi",
+      "invalidNumericValuesMessage": "Deve essere un numero valido",
+      "pleaseCorrect": "Correggi quanto segue:",
+      "ok": "OK",
+      "saveChanges": "Salva modifiche",
+      "saveAsPreset": "Salva come preset",
+      "title_session": "Impostazioni di generazione della chat (sessione)",
+      "title_preset": "Impostazioni di generazione della chat (preset)",
+      "resetToSystemDefaults": "Ripristina i valori predefiniti di sistema",
+      "resetToPreset": "Ripristina il preset",
+      "applytoPresetAlert": {
+        "title": "Operazione riuscita",
+        "message": "Queste impostazioni verranno applicate a tutte le sessioni future"
+      },
+      "palSettings": "Impostazioni del Pal",
+      "settingsSource": "Origine delle impostazioni"
+    },
+    "palGenerationSettingsSheet": {
+      "title": "Impostazioni di generazione - {{palName}}",
+      "invalidValues": "Valori non validi",
+      "invalidNumericValuesMessage": "Deve essere un numero valido",
+      "pleaseCorrect": "Correggi quanto segue:",
+      "ok": "OK",
+      "error": "Errore",
+      "failedToSave": "Salvataggio delle impostazioni del Pal non riuscito",
+      "resetToGlobal": "Ripristina i valori globali predefiniti",
+      "resetToSystem": "Ripristina i valori predefiniti di sistema",
+      "clearPalSettings": "Cancella le impostazioni del Pal",
+      "customSettingsFor": "Impostazioni personalizzate per {{palName}}",
+      "inheritedSettingsFor": "Impostazioni ereditate per {{palName}}"
+    },
+    "chatHeaderTitle": {
+      "defaultTitle": "Chat"
+    },
+    "fileMessage": {
+      "fileButtonAccessibilityLabel": "File"
+    },
+    "chatPalModelPickerSheet": {
+      "modelsTab": "Modelli",
+      "palsTab": "Pal",
+      "noPal": "Nessun Pal",
+      "disablePal": "Disattiva il Pal attivo",
+      "noDescription": "Nessuna descrizione",
+      "assistantType": "Assistente",
+      "roleplayType": "Gioco di ruolo",
+      "videoType": "Video",
+      "confirmationTitle": "Conferma",
+      "modelSwitchMessage": "Questo Pal ha un modello predefinito diverso ({{modelName}}). Vuoi passare al modello predefinito del Pal?",
+      "keepButton": "Mantieni",
+      "switchButton": "Cambia"
+    },
+    "downloadErrorDialog": {
+      "downloadFailedTitle": "Download non riuscito",
+      "downloadFailedMessage": "Download del modello non riuscito: {{message}}",
+      "unauthorizedTitle": "Autenticazione non riuscita",
+      "unauthorizedMessage": "Il tuo token di Hugging Face sembra non valido o scaduto. Aggiorna il token nelle impostazioni.",
+      "forbiddenTitle": "Accesso negato",
+      "forbiddenMessage": "Non hai l'autorizzazione per accedere a questo modello. Assicurati che:",
+      "forbiddenSteps": [
+        "Il tuo token abbia il permesso \"read\"",
+        "Tu abbia richiesto e ottenuto l'accesso a questo modello",
+        "Il proprietario del modello abbia approvato la tua richiesta di accesso"
+      ],
+      "getTokenTitle": "Ottieni un token di Hugging Face",
+      "getTokenMessage": "Per scaricare questo modello serve un token di Hugging Face.",
+      "getTokenSteps": [
+        "Vai su huggingface.co e accedi",
+        "Vai in Settings > Access Tokens",
+        "Crea un nuovo token con accesso \"read\"",
+        "Copia il token e incollalo nel campo del token"
+      ],
+      "tokenDisabledTitle": "Il token è disattivato",
+      "tokenDisabledMessage": "Hai impostato un token di Hugging Face, ma al momento è disattivato. Per scaricare questo modello serve un token. Attiva il token per continuare.",
+      "enableAndRetry": "Attiva e riprova",
+      "goToSettings": "Vai alle impostazioni",
+      "tryAgain": "Riprova",
+      "viewOnHuggingFace": "Vedi il modello su HF ↗"
+    },
+    "headerRight": {
+      "deleteChatTitle": "Elimina chat",
+      "deleteChatMessage": "Vuoi davvero eliminare questa chat?",
+      "generationSettings": "Impostazioni di generazione",
+      "model": "Modello",
+      "duplicateChatHistory": "Duplica la cronologia della chat",
+      "makeChatTemporary": "Rendi temporanea la chat",
+      "export": "Esporta/Importa",
+      "exportCurrentSession": "Esporta la sessione corrente",
+      "exportCurrentSessionMarkdown": "Esporta come Markdown",
+      "exportAllSessions": "Esporta tutte le sessioni",
+      "exportChatSession": "Esporta la sessione di chat",
+      "importSessions": "Importa sessioni"
+    },
+    "hfTokenSheet": {
+      "title": "Token di Hugging Face",
+      "description": "Necessario per accedere ai modelli ad accesso limitato",
+      "inputLabel": "Token di accesso personale",
+      "inputPlaceholder": "Incolla qui il tuo token",
+      "save": "Salva token",
+      "saved": "Token salvato con successo",
+      "reset": "Reimposta token",
+      "resetSuccess": "Token rimosso con successo",
+      "instructions": "Come ottenere un token:",
+      "instructionsSteps": [
+        "Vai su huggingface.co e accedi",
+        "Vai in Settings > Access Tokens",
+        "Crea un nuovo token con accesso \"read\"",
+        "Copia il token e incollalo qui sotto"
+      ],
+      "getTokenLink": "Ottieni un token da huggingface.co ↗",
+      "error": {
+        "saving": "Errore nel salvataggio del token",
+        "missing": "Token di Hugging Face richiesto",
+        "invalid": "Token non valido o scaduto",
+        "gatedModelAccess": "L'accesso a questo modello ad accesso limitato è stato negato"
+      },
+      "gatedModelIndicator": "Richiede un token",
+      "tokenRequired": "Questo modello richiede un token di accesso di Hugging Face",
+      "searchErrorHint": "Il tuo token API di Hugging Face non è valido o è scaduto. Per continuare la ricerca, rimuovi il token o disattiva l'autenticazione con token nelle impostazioni.",
+      "disableAndRetry": "Disattiva il token e riprova"
+    },
+    "modelSettingsSheet": {
+      "modelSettings": "Impostazioni del modello",
+      "saveChanges": "Salva modifiche",
+      "reasoningSection": "Ragionamento",
+      "isReasoningModel": "Modello di ragionamento",
+      "isReasoningModelHelp": "Mostra il controllo del pensiero per questo modello, anche se non è stato rilevato automaticamente.",
+      "supportsEffort": "Supporta impegno graduato",
+      "effortValues": "Livelli di impegno supportati da questo modello",
+      "effortLevels": {
+        "minimal": "Minimo",
+        "low": "Basso",
+        "medium": "Medio",
+        "high": "Alto",
+        "xhigh": "Molto alto",
+        "max": "Massimo"
+      }
+    },
+    "modelsHeaderRight": {
+      "menuTitleHf": "Modelli di Hugging Face",
+      "menuTitleDownloaded": "Modelli scaricati",
+      "menuTitleGrouped": "Raggruppa per tipo di modello",
+      "menuTitleReset": "Reimposta elenco dei modelli"
+    },
+    "modelsResetDialog": {
+      "proceedWithReset": "Procedi con la reimpostazione",
+      "confirmReset": "Conferma reimpostazione"
+    },
+    "palSheet": {
+      "title": {
+        "edit": "Modifica Pal",
+        "newPal": "Nuovo Pal",
+        "newVideoPal": "Nuovo Pal video"
+      },
+      "description": "Descrizione",
+      "descriptionPlaceholder": "Inserisci una breve descrizione del tuo Pal",
+      "parameters": "Parametri",
+      "generationSettings": "Impostazioni di generazione",
+      "configureGenerationSettings": "Configura le impostazioni di generazione",
+      "validation": {
+        "nameRequired": "Il nome è obbligatorio",
+        "generatingPromptRequired": "Il prompt di generazione è obbligatorio quando si usa il prompt IA",
+        "promptModelRequired": "Il modello di generazione del prompt è obbligatorio quando si usa il prompt IA"
+      },
+      "talents": "Talenti",
+      "talentNames": {
+        "render_html": "Anteprima HTML",
+        "calculate": "Espressioni matematiche",
+        "datetime": "Data e ora",
+        "web_search": "Ricerca sul web",
+        "read_url": "Leggi pagina web"
+      },
+      "talentDescriptions": {
+        "render_html": "Mostra i documenti HTML direttamente nella chat",
+        "calculate": "Calcola espressioni matematiche",
+        "datetime": "Ottieni la data e l'ora attuali",
+        "web_search": "Cerca su Internet informazioni aggiornate (richiede una chiave API nelle Impostazioni)",
+        "read_url": "Leggi l'intero contenuto di una pagina web (richiede una chiave API nelle Impostazioni)"
+      },
+      "greeting": {
+        "sectionLabel": "Saluto",
+        "textLabel": "Messaggio di saluto",
+        "textPlaceholder": "Cosa deve dire questo Pal in una chat vuota?",
+        "suggestedPromptsLabel": "Prompt suggeriti",
+        "addPromptButton": "Aggiungi prompt",
+        "promptPlaceholder": "Un breve prompt per il chip",
+        "removePromptLabel": "Rimuovi prompt"
+      }
+    },
+    "assistantPalSheet": {
+      "title": {
+        "create": "Crea Pal assistente",
+        "edit": "Modifica Pal assistente"
+      },
+      "palName": "Nome del Pal",
+      "palNamePlaceholder": "Nome",
+      "defaultModel": "Modello predefinito",
+      "defaultModelPlaceholder": "Seleziona modello",
+      "validation": {
+        "generatingPromptRequired": "Il prompt di generazione è obbligatorio",
+        "promptModelRequired": "Il modello di generazione del prompt è obbligatorio"
+      },
+      "create": "Crea"
+    },
+    "modelNotAvailable": {
+      "noModelsDownloaded": "Non hai ancora scaricato nessun modello. Scarica prima un modello.",
+      "downloadAModel": "Scarica un modello",
+      "defaultModelNotDownloaded": "Questo Pal consiglia un modello specifico che deve essere scaricato, oppure puoi selezionare un modello diverso.",
+      "modelNotDownloadedShort": "Modello non scaricato",
+      "recommendedModel": "Modello consigliato",
+      "cancelDownload": "Annulla il download",
+      "download": "Scarica"
+    },
+    "roleplayPalSheet": {
+      "title": {
+        "create": "Crea Pal di gioco di ruolo",
+        "edit": "Modifica Pal di gioco di ruolo"
+      },
+      "palName": "Nome del Pal",
+      "palNamePlaceholder": "Nome",
+      "defaultModel": "Modello predefinito",
+      "defaultModelPlaceholder": "Seleziona modello",
+      "descriptionSection": "Descrizione",
+      "world": "Mondo",
+      "worldPlaceholder": "Fantasy",
+      "location": "Luogo",
+      "locationPlaceholder": "Foresta incantata",
+      "locationSublabel": "Dove si svolge la storia?",
+      "aiRole": "Ruolo dell'IA",
+      "aiRolePlaceholder": "Eldara, uno spiritello dispettoso del bosco",
+      "aiRoleSublabel": "Imposta il ruolo del personaggio",
+      "userRole": "Ruolo dell'utente",
+      "userRolePlaceholder": "Sir Elandor, un coraggioso cavaliere",
+      "userRoleSublabel": "Chi sei?",
+      "situation": "Situazione",
+      "situationPlaceholder": "Missione di salvataggio, risoluzione di un mistero",
+      "toneStyle": "Tono/Stile",
+      "toneStylePlaceholder": "Serio",
+      "validation": {
+        "promptModelRequired": "Il modello di generazione del prompt è obbligatorio"
+      },
+      "create": "Crea"
+    },
+    "lookiePalSheet": {
+      "title": {
+        "create": "Crea Pal Lookie",
+        "edit": "Modifica Pal Lookie"
+      },
+      "palName": "Nome del Pal",
+      "palNamePlaceholder": "Inserisci un nome per il tuo Pal Lookie",
+      "visionModel": "Modello di visione",
+      "visionModelPlaceholder": "Seleziona un modello di visione",
+      "requiredModelsSection": "Modelli richiesti",
+      "captureInterval": "Intervallo di acquisizione",
+      "captureIntervalHelper": "Tempo tra le acquisizioni automatiche in millisecondi",
+      "create": "Crea"
+    },
+    "sendButton": {
+      "accessibilityLabel": "Invia"
+    },
+    "systemPromptSection": {
+      "sectionTitle": "Prompt di sistema",
+      "useAIPrompt": "Usa l'IA per generare il prompt di sistema",
+      "modelSelector": {
+        "label": "Seleziona il modello per la generazione*",
+        "sublabel": "Consigliati: Llama 3.2 3B o Qwen3 4B Instruct 2507.",
+        "placeholder": "Seleziona modello"
+      },
+      "generatingPrompt": {
+        "label": "Scopo e contesto",
+        "placeholder": "Descrivi il ruolo, lo scopo o lo scenario di questo Pal..."
+      },
+      "buttons": {
+        "loadingModel": "Caricamento del modello...",
+        "stopGenerating": "Interrompi la generazione",
+        "generatePrompt": "Genera il prompt di sistema",
+        "resetParameters": "Reimposta i parametri",
+        "resetTemplate": "Reimposta il template"
+      },
+      "systemPrompt": {
+        "label": "Prompt di sistema",
+        "sublabel": "Sentiti libero di modificare e sperimentare per trovare il prompt ottimale per il tuo scenario",
+        "placeholder": "Sei un assistente utile"
+      },
+      "warnings": {
+        "promptChanged": "Il prompt di sistema è stato modificato manualmente"
+      },
+      "generationBusy": "Una risposta è ancora in corso. Riprova quando ha finito."
+    },
+    "sidebarContent": {
+      "menuItems": {
+        "chat": "Chat",
+        "models": "Modelli",
+        "pals": "Pal",
+        "benchmark": "Benchmark",
+        "settings": "Impostazioni",
+        "appInfo": "Info sull'app",
+        "testCompletion": "Test di completamento"
+      },
+      "deleteChatTitle": "Elimina chat",
+      "deleteChatMessage": "Vuoi davvero eliminare questa chat?",
+      "select": "Seleziona",
+      "nSelected": "{{count}} selezionate",
+      "selectAll": "Seleziona tutto",
+      "deselectAll": "Deseleziona tutto",
+      "exportCount": "Esporta ({{count}})",
+      "deleteCount": "Elimina ({{count}})",
+      "bulkDeleteTitle": "Elimina sessioni di chat",
+      "bulkDeleteMessage": "Eliminare le sessioni di chat selezionate ({{count}})? Questa azione non può essere annullata.",
+      "bulkDeleteError": "Eliminazione delle sessioni di chat non riuscita. Riprova.",
+      "exportError": "Esportazione della sessione di chat non riuscita. Riprova.",
+      "bulkExportError": "Esportazione delle sessioni di chat non riuscita. Riprova.",
+      "pin": "Fissa",
+      "unpin": "Rimuovi da fissati",
+      "dateGroups": {
+        "pinned": "Fissate",
+        "today": "Oggi",
+        "yesterday": "Ieri",
+        "thisWeek": "Questa settimana",
+        "lastWeek": "Settimana scorsa",
+        "twoWeeksAgo": "2 settimane fa",
+        "threeWeeksAgo": "3 settimane fa",
+        "fourWeeksAgo": "4 settimane fa",
+        "lastMonth": "Mese scorso",
+        "older": "Più vecchie"
+      }
+    },
+    "usageStats": {
+      "tooltip": {
+        "title": "Uso della memoria",
+        "used": "Usata: ",
+        "total": "Totale: ",
+        "usage": "Utilizzo: "
+      },
+      "byteSizes": [
+        "Byte",
+        "KB",
+        "MB",
+        "GB"
+      ]
+    },
+    "chatView": {
+      "menuItems": {
+        "copy": "Copia",
+        "regenerate": "Rigenera",
+        "regenerateWith": "Rigenera con",
+        "edit": "Modifica",
+        "reportContent": "Segnala contenuto"
+      }
+    },
+    "palHeaderRight": {
+      "exportAllPals": "Esporta tutti i Pal",
+      "importPals": "Importa Pal",
+      "importSuccess": "Pal importati con successo: {{count}}.",
+      "importError": "Importazione dei Pal non riuscita. Controlla il formato del file."
+    }
+  },
+  "palsScreen": {
+    "sectionTitles": {
+      "myPalsLocal": "I miei Pal (locali)",
+      "myLibrary": "La mia libreria (palshub.ai)",
+      "discoverPals": "Scopri i Pal (palshub.ai)"
+    },
+    "systemPrompt": "Prompt di sistema",
+    "videoAnalysis": "Analisi video",
+    "videoAnalysisDescription": "Questo è un assistente IA basato sul video che fornisce commenti in tempo reale sui flussi video della fotocamera del tuo dispositivo.",
+    "captureInterval": "Intervallo di acquisizione",
+    "captureIntervalUnit": "ms",
+    "world": "Mondo",
+    "toneStyle": "Tono/Stile",
+    "aiRole": "Ruolo dell'IA",
+    "userRole": "Il mio ruolo",
+    "prompt": "Prompt",
+    "assistant": "Assistente",
+    "roleplay": "Gioco di ruolo",
+    "video": "Video",
+    "deletePal": "Elimina Pal",
+    "deletePalMessage": "Vuoi davvero eliminare questo Pal?",
+    "missingModel": "Modello mancante",
+    "missingModelMessage": "Il modello predefinito \"{{modelName}}\" di questo Pal non è disponibile. Scaricalo nella scheda di modifica o seleziona un altro modello.",
+    "search": "Cerca",
+    "profile": "Profilo",
+    "signIn": "Accedi",
+    "addPal": "Aggiungi Pal",
+    "signInToAccessLibrary": "Accedi per usare la tua libreria da palshub.ai",
+    "signOut": "Esci",
+    "signOutConfirmation": "Vuoi davvero uscire?",
+    "signOutError": "Disconnessione non riuscita. Riprova.",
+    "account": "Account",
+    "signInToPalsHub": "Accedi a PalsHub",
+    "signInDescription": "Accedi alla tua libreria, crea Pal privati e sincronizza tra i dispositivi",
+    "searchAllPals": "Cerca tra tutti i Pal...",
+    "deletePalConfirmation": "Vuoi davvero eliminare \"{{palName}}\"?",
+    "filters": {
+      "all": "Tutti",
+      "myPals": "I miei Pal",
+      "local": "Locali",
+      "video": "Video",
+      "free": "Gratuiti",
+      "premium": "Premium"
+    },
+    "labels": {
+      "free": "Gratuito",
+      "premium": "Premium",
+      "private": "Privato",
+      "download": "Scarica",
+      "getFree": "Ottieni gratis"
+    },
+    "sortOptions": {
+      "newest": "Più recenti",
+      "oldest": "Meno recenti",
+      "rating": "Più votati",
+      "popular": "Più popolari"
+    },
+    "palDetailSheet": {
+      "by": "di",
+      "unknown": "Sconosciuto",
+      "rating": "Valutazione",
+      "reviews": "Recensioni",
+      "created": "Creato",
+      "description": "Descrizione",
+      "noDescriptionAvailable": "Nessuna descrizione disponibile.",
+      "categories": "Categorie",
+      "tags": "Tag",
+      "systemPrompt": "Prompt di sistema",
+      "downloaded": "Scaricato",
+      "success": "Operazione riuscita",
+      "palAddedToCollection": "Il Pal è stato aggiunto alla tua collezione!",
+      "error": "Errore",
+      "failedToLoadDetails": "Caricamento dei dettagli del Pal non riuscito",
+      "failedToDownload": "Download del Pal non riuscito",
+      "notAvailable": "N/D"
+    },
+    "purchase": {
+      "buy": "{{price}}",
+      "open": "Apri",
+      "install": "Installa",
+      "pending": "In sospeso",
+      "unlocking": "Sblocco in corso",
+      "retry": "Riprova",
+      "supportCode": "Codice di assistenza: {{code}}",
+      "noLongerAvailable": "Questo Pal non è più disponibile. Puoi {{refundLink}}.",
+      "refundLink": "chiedere un rimborso ad Apple",
+      "notCompleted": "Non è stato possibile completare questo acquisto. Google ti rimborserà.",
+      "withdrawnRefunding": "Questo Pal è stato ritirato. Contatta l'assistenza per un rimborso.",
+      "invalid": "Non è stato possibile verificare questo acquisto.",
+      "heldInvalid": "Non è stato possibile sbloccare questo acquisto. Contatta l'assistenza con questo codice.",
+      "recommendedModel": "Modello consigliato",
+      "sampleExchange": "Conversazione di esempio",
+      "signInLine": "Lo possiedi già? Accedi",
+      "storeOnly": "Disponibile nella versione per Google Play / App Store",
+      "licenseNotice": "Stai acquistando una licenza per usare questo Pal.",
+      "termsOfSale": "Condizioni di vendita",
+      "appleMediaTerms": "Termini dei servizi multimediali di Apple",
+      "linkPrompt": "Accedi per usarlo anche sui tuoi altri dispositivi",
+      "linkSignIn": "Accedi",
+      "dismiss": "Non ora",
+      "linkConflict": "Questi acquisti sono collegati a un altro account.",
+      "restorePurchases": "Ripristina acquisti",
+      "badgePending": "In sospeso",
+      "badgeUnlocking": "Sblocco in corso",
+      "badgeUpdate": "Aggiornamento disponibile",
+      "updatePrompt": "È disponibile una nuova versione dal creatore.",
+      "updatePromptWithNote": "È disponibile una nuova versione dal creatore: {{note}}.",
+      "updateButton": "Aggiorna",
+      "updateConfirmText": "Questo sostituisce le tue modifiche alle parti cambiate dal creatore.",
+      "updateConfirm": "Aggiorna",
+      "updateCancel": "Annulla",
+      "modelStep": {
+        "download": "Scarica · {{size}}",
+        "startChat": "Inizia la chat",
+        "needsMemory": "Questo Pal richiede un dispositivo con almeno {{size}} di memoria per il suo modello più piccolo.",
+        "noModelFits": "Questo dispositivo non ha memoria sufficiente per questo Pal."
+      }
+    }
+  },
+  "validation": {
+    "nameRequired": "Il nome è obbligatorio",
+    "systemPromptRequired": "Il prompt di sistema è obbligatorio",
+    "worldRequired": "Il mondo è obbligatorio",
+    "locationRequired": "Il luogo è obbligatorio",
+    "aiRoleRequired": "Il ruolo dell'IA è obbligatorio",
+    "userRoleRequired": "Il ruolo dell'utente è obbligatorio",
+    "situationRequired": "La situazione è obbligatoria",
+    "toneStyleRequired": "Il tono/stile è obbligatorio"
+  },
+  "camera": {
+    "permissionTitle": "Autorizzazione della fotocamera richiesta",
+    "permissionMessage": "PocketPal ha bisogno dell'accesso alla fotocamera per analizzare le immagini",
+    "requestingPermission": "Richiesta dell'autorizzazione alla fotocamera...",
+    "noDevice": "Nessuna fotocamera trovata",
+    "errorTitle": "Errore della fotocamera",
+    "errorMessage": "Si è verificato un errore durante lo scatto della foto",
+    "flip": "Capovolgi",
+    "analyzing": "Analisi dell'immagine...",
+    "startCamera": "Avvia la fotocamera",
+    "stopCamera": "Arresta la fotocamera",
+    "promptPlaceholder": "Cosa vuoi sapere su questa immagine?",
+    "takePhoto": "Fotocamera"
+  },
+  "video": {
+    "permissionTitle": "Autorizzazione della fotocamera richiesta",
+    "permissionMessage": "PocketPal ha bisogno dell'accesso alla fotocamera per l'analisi video",
+    "requestingPermission": "Richiesta dell'autorizzazione alla fotocamera...",
+    "noDevice": "Nessuna fotocamera trovata",
+    "errorTitle": "Errore della fotocamera",
+    "errorMessage": "Si è verificato un errore con la fotocamera",
+    "flip": "Capovolgi",
+    "analyzing": "Analisi del video...",
+    "startCamera": "Avvia la fotocamera",
+    "stopCamera": "Arresta la fotocamera",
+    "promptPlaceholder": "Cosa vuoi sapere su questo video?",
+    "captureInterval": "Intervallo di acquisizione",
+    "captureIntervalUnit": "ms",
+    "liveCommentary": "Commento dal vivo",
+    "emptyPlaceholder": {
+      "title": "Benvenuto in Lookie",
+      "subtitle": "Analisi video privata in tempo reale, direttamente sul dispositivo",
+      "experimentalNotice": "Questa è una funzione sperimentale. La precisione dipende dal modello selezionato, la velocità dipende dalle caratteristiche del tuo dispositivo e alcuni modelli potrebbero non funzionare.",
+      "howToUse": "Come si usa:",
+      "step1": "• Modifica il prompt (facoltativo) per guidare l'analisi",
+      "step2": "• Tocca il pulsante della fotocamera per avviare l'analisi video dal vivo",
+      "step3": "• Regola la frequenza degli scatti mentre la fotocamera è attiva",
+      "step4": "• Passa a un altro Pal per la normale chat di testo"
+    }
+  },
+  "screenTitles": {
+    "chat": "Chat",
+    "models": "Modelli",
+    "pals": "Pal (sperimentale)",
+    "benchmark": "Benchmark",
+    "settings": "Impostazioni",
+    "appInfo": "Info sull'app",
+    "testCompletion": "Test di completamento"
+  },
+  "chat": {
+    "conversationReset": "Conversazione reimpostata!",
+    "modelNotLoaded": "Modello non caricato. Inizializza il modello.",
+    "completionFailed": "Completamento non riuscito: ",
+    "toolCallTruncated": "Chiamata allo strumento interrotta: probabilmente il modello ha esaurito lo spazio. Prova con un contesto più ampio o una richiesta più piccola.",
+    "speculativeInitFailed": "Questo dispositivo non è riuscito ad avviare la decodifica speculativa per questo modello: molto probabilmente non c'è abbastanza memoria per il contesto del draft. Disattiva la decodifica speculativa in Impostazioni → Impostazioni avanzate e riprova.",
+    "loadingModel": "Caricamento del modello ...",
+    "typeYourMessage": "Scrivi qui il tuo messaggio",
+    "load": "Carica",
+    "goToModels": "Vai ai modelli",
+    "readyToChat": "Pronto a chattare? Carica l'ultimo modello usato.",
+    "pleaseLoadModel": "Carica un modello per chattare.",
+    "multimodalNotEnabled": "La modalità multimodale non è attiva per questo modello. Le immagini verranno mostrate ma non elaborate dall'IA.",
+    "cannotSendWithoutModel": "Carica prima un modello",
+    "toolCompatWarning": "Questo modello potrebbe non supportare le chiamate agli strumenti. I risultati potrebbero essere inaffidabili.",
+    "softCapWarning": "Inizia una nuova chat per ottenere le prestazioni migliori.",
+    "contextWarning": "Questa conversazione si sta allungando e potrebbe presto esaurire lo spazio.",
+    "contextRemoteHedged": "Questa risposta potrebbe essere stata troncata. Riprova a inviare o accorcia la richiesta.",
+    "contextFull": "La conversazione ha esaurito lo spazio. Inizia una nuova chat o aumenta la dimensione del contesto.",
+    "contextFullRemote": "La conversazione ha esaurito lo spazio. Inizia una nuova chat.",
+    "contextFullEscalated": "Spazio ancora esaurito. Inizia una nuova chat, o aumenta la dimensione del contesto per continuare.",
+    "contextFullHeavyTalent": "La conversazione ha esaurito lo spazio: {{talent}} tende a richiederne di più. Inizia una nuova chat o aumenta la dimensione del contesto.",
+    "contextBannerDismiss": "Ignora",
+    "contextNewChat": "Nuova chat",
+    "contextIncrease": "Aumenta il contesto",
+    "contextMoreRoom": "Più spazio",
+    "increaseContextTitle": "Dai più spazio a questa chat",
+    "increaseContextBody": "Lo spazio è la memoria di lavoro del modello: quanta parte di questa chat riesce a tenere presente in una volta. Più spazio significa chat più lunghe prima che le risposte vengano troncate.",
+    "increaseContextTokensUnit": "token",
+    "increaseContextWordsRam": "~{{words}} parole · ≈{{ram}} di RAM",
+    "increaseContextFitsChip": "Ci sta",
+    "increaseContextTightChip": "Al limite",
+    "increaseContextWontFitChip": "Non ci sta",
+    "increaseContextFitsStatus": "Adatto a questo dispositivo.",
+    "increaseContextFitsUnconstrainedStatus": "RAM abbondante: il limite dipende solo dal modello.",
+    "increaseContextTightStatus": "Oltre ~{{tokens}}, questo dispositivo potrebbe restare a corto di memoria e rallentare. Può comunque provarci.",
+    "increaseContextWontFitStatus": "~{{tokens}} probabilmente non ci stanno nella memoria di questo dispositivo. Scegli una dimensione più piccola.",
+    "increaseContextModelMax": "{{tokens}} · massimo del modello",
+    "increaseContextHedge": "Il ricaricamento richiede qualche secondo. Non si perde nulla della tua chat.",
+    "increaseContextAdvanced": "Avanzate",
+    "increaseContextAdvancedBody": "Dimensione del contesto per questa chat: {{from}} → {{to}} token (massimo del modello {{max}}). Il limite del dispositivo è una stima e sale man mano che contesti più grandi si caricano con successo.",
+    "increaseContextSliderA11yLabel": "Dimensione del contesto",
+    "increaseContextSliderA11yValue": "{{tokens}} token",
+    "increaseContextConfirmSize": "Imposta a {{size}}",
+    "increaseContextReloadingShort": "Ricaricamento…",
+    "increaseContextNoFitBody": "Questo dispositivo non riesce a gestire un contesto più grande per questo modello. Inizia una nuova chat per continuare.",
+    "increaseContextCancel": "Non ora",
+    "increaseContextReloading": "Ricaricamento del modello con un contesto più grande…",
+    "increaseContextSuccess": "Contesto aumentato a {{target}} token.",
+    "increaseContextFailure": "Impossibile aumentare la dimensione del contesto. È stata ripristinata l'impostazione precedente.",
+    "palLoadHint": "Questo Pal tende a richiedere più spazio di quanto consenta l'attuale dimensione del contesto.",
+    "generatingPreview": "Generazione dell'anteprima… ({{tokens}} token)",
+    "generatingPreviewPending": "Generazione dell'anteprima…",
+    "toolUsedChip": "ha usato {{name}}",
+    "toolErrorBlock": "{{name}} non è riuscito",
+    "webSearch": {
+      "searched": "Cercato: {{query}}",
+      "noResults": "Nessun risultato",
+      "noResultsFor": "Nessun risultato per {{query}}",
+      "resultsCount": "{{count}} risultati",
+      "resultsCountOne": "1 risultato",
+      "searchResultsTitle": "Risultati della ricerca",
+      "showResultsAccessibilityLabel": "Mostra i risultati della ricerca web per {{query}}",
+      "openLinkError": "Impossibile aprire questo link."
+    },
+    "routerLoading": "Caricamento del modello…",
+    "routerLoadingPercent": "Caricamento del modello · {{percent}}%"
+  },
+  "htmlPreview": {
+    "defaultTitle": "Anteprima",
+    "showPreview": "Mostra l'anteprima renderizzata",
+    "showCode": "Mostra il codice HTML",
+    "copyHtml": "Copia HTML",
+    "closePreview": "Chiudi l'anteprima",
+    "openFullscreen": "Apri a schermo intero: {{title}}"
+  },
+  "benchmark": {
+    "title": "Benchmark",
+    "modelSelector": {
+      "prompt": "Seleziona modello",
+      "noModels": "Nessun modello scaricato"
+    },
+    "buttons": {
+      "advancedSettings": "Impostazioni avanzate",
+      "startTest": "Avvia il test",
+      "runningTest": "Test in corso...",
+      "clearAll": "Cancella tutto",
+      "done": "Fatto",
+      "cancel": "Annulla",
+      "delete": "Elimina",
+      "share": "Condividi",
+      "sharing": "Condivisione in corso...",
+      "viewRawData": "Mostra i dati grezzi",
+      "hideRawData": "Nascondi i dati grezzi"
+    },
+    "messages": {
+      "pleaseSelectModel": "Seleziona e inizializza prima un modello",
+      "testWarning": "Nota: il test può durare fino a 2-5 minuti per i modelli più grandi e non può essere interrotto una volta avviato.",
+      "keepScreenOpen": "Tieni aperta questa schermata.",
+      "initializingModel": "Inizializzazione del modello...",
+      "modelMaxValue": "(max: {{maxValue}})",
+      "testFailed": "Impossibile eseguire il test. Attendi che ogni risposta finisca, poi riprova."
+    },
+    "dialogs": {
+      "advancedSettings": {
+        "title": "Impostazioni avanzate",
+        "testProfile": "Profilo del test",
+        "customParameters": "Parametri personalizzati",
+        "description": "Regola con precisione i parametri del benchmark per scenari di test specifici."
+      },
+      "deleteResult": {
+        "title": "Elimina risultato",
+        "message": "Vuoi davvero eliminare questo risultato del benchmark?"
+      },
+      "clearAllResults": {
+        "title": "Cancella tutti i risultati",
+        "message": "Vuoi davvero eliminare tutti i risultati del benchmark?"
+      },
+      "shareResults": {
+        "title": "Condividi i risultati del benchmark",
+        "sharedDataTitle": "I dati condivisi includono:",
+        "deviceAndModelInfo": "• Caratteristiche del dispositivo e info sul modello",
+        "performanceMetrics": "• Metriche delle prestazioni",
+        "dontShowAgain": "Non mostrare più questo messaggio"
+      }
+    },
+    "sections": {
+      "testResults": "Risultati del test"
+    },
+    "benchmarkResultCard": {
+      "modelMeta": {
+        "params": "parametri"
+      },
+      "config": {
+        "title": "Configurazione del benchmark",
+        "format": "PP: {{pp}} • TG: {{tg}} • PL: {{pl}} • Rep: {{nr}}"
+      },
+      "modelSettings": {
+        "title": "Impostazioni del modello",
+        "context": "Contesto: {{context}}",
+        "batch": "Batch: {{batch}}",
+        "ubatch": "UBatch: {{ubatch}}",
+        "cpuThreads": "Thread CPU: {{threads}}",
+        "gpuLayers": "Livelli GPU: {{layers}}",
+        "device": "Dispositivo: {{device}}",
+        "flashAttentionEnabled": "Flash Attention attiva",
+        "flashAttentionDisabled": "Flash Attention disattivata",
+        "cacheTypes": "Tipi di cache: {{cacheK}}/{{cacheV}}"
+      },
+      "results": {
+        "promptProcessing": "Elaborazione del prompt",
+        "tokenGeneration": "Generazione dei token",
+        "totalTime": "Tempo totale",
+        "peakMemory": "Memoria di picco",
+        "tokensPerSecond": "t/s"
+      },
+      "actions": {
+        "deleteButton": " ",
+        "submittedText": "✓ Condiviso su",
+        "leaderboardLink": "AI Phone Leaderboard ↗",
+        "cannotShare": "Impossibile condividere",
+        "cannotShareTooltip": "I risultati dei modelli locali non possono essere condivisi",
+        "submitButton": "Invia alla classifica",
+        "viewLeaderboard": "Vedi la classifica ↗"
+      },
+      "errors": {
+        "networkRetry": "Controlla la connessione e riprova",
+        "appCheckRetry": "Riprova l'invio",
+        "serverRetry": "Riprova più tardi",
+        "genericRetry": "Riprova",
+        "failedToSubmit": "Invio del benchmark non riuscito"
+      }
+    },
+    "deviceInfoCard": {
+      "title": "Informazioni sul dispositivo",
+      "deviceSummary": "{{brand}} {{model}} • {{systemName}} {{systemVersion}}",
+      "coreSummary": "{{cores}} core • {{memory}}",
+      "sections": {
+        "basicInfo": "Info di base",
+        "cpuDetails": "Dettagli della CPU",
+        "gpuDetails": "Dettagli della GPU",
+        "hexagonDetails": "DSP Hexagon",
+        "appInfo": "Info sull'app"
+      },
+      "fields": {
+        "architecture": "Architettura",
+        "totalMemory": "Memoria totale",
+        "deviceId": "ID del dispositivo",
+        "cpuCores": "Core della CPU",
+        "cpuModel": "Modello della CPU",
+        "chipset": "Chipset",
+        "instructions": "Istruzioni",
+        "version": "Versione",
+        "gpuType": "Tipo di GPU",
+        "gpuRenderer": "Renderer",
+        "gpuVendor": "Produttore",
+        "metalSupport": "Supporto Metal",
+        "openclSupport": "Supporto OpenCL",
+        "openclRequirement": "Richiede i8mm e dotprod"
+      },
+      "instructions": {
+        "format": "FP16: {{fp16}}, DotProd: {{dotProd}}, SVE: {{sve}}, I8MM: {{i8mm}}",
+        "yes": "✓",
+        "no": "✗"
+      },
+      "versionFormat": "{{version}} ({{buildNumber}})"
+    }
+  },
+  "errors": {
+    "unexpectedError": "Si è verificato un errore imprevisto",
+    "hfAuthenticationError": "Errore di autenticazione di Hugging Face: il token manca o non è valido",
+    "hfAuthenticationErrorSearch": "Errore di autenticazione di Hugging Face: token non valido",
+    "authenticationError": "Errore di autenticazione: il token manca o non è valido",
+    "hfAuthorizationError": "Errore di autorizzazione di Hugging Face: nessun permesso per accedere a questa risorsa",
+    "authorizationError": "Errore di autorizzazione: nessun permesso per accedere a questa risorsa",
+    "hfServerError": "Errore del server di Hugging Face: problema del server API",
+    "serverError": "Errore del server: problema del server API",
+    "hfNetworkTimeout": "Timeout di rete: la richiesta a Hugging Face ha impiegato troppo tempo per essere completata",
+    "networkTimeout": "Timeout di rete: la richiesta ha impiegato troppo tempo per essere completata",
+    "hfNetworkError": "Errore di rete: impossibile connettersi all'API di Hugging Face",
+    "networkError": "Errore di rete: impossibile connettersi all'API",
+    "downloadSetupFailedTitle": "Preparazione del download non riuscita",
+    "downloadSetupFailedMessage": "Preparazione del modello per il download non riuscita: {{message}}",
+    "downloadNotTheModel": "Il file ricevuto non è il modello. Controlla la connessione e riprova.",
+    "cameraErrorTitle": "Errore della fotocamera",
+    "cameraErrorMessage": "Scatto della foto non riuscito",
+    "galleryErrorTitle": "Errore della galleria",
+    "galleryErrorMessage": "Selezione delle immagini non riuscita"
+  },
+  "simulator": {
+    "cameraNotAvailable": "La fotocamera non è disponibile nel simulatore. Usa un dispositivo fisico."
+  },
+  "voiceAndSpeech": {
+    "sectionTitle": "Voce e sintesi vocale",
+    "voiceRowTitle": "Voce",
+    "notSet": "Non impostata",
+    "previewButton": "Anteprima",
+    "stopPreviewButton": "Interrompi l'anteprima",
+    "speakingNotificationTitle": "PocketPal sta parlando",
+    "speakingNotificationStop": "Ferma",
+    "speakingNotificationChannel": "Sintesi vocale",
+    "voicesTitle": "Voci",
+    "voicesEmptyHint": "Tocca una voce per installarla e usarla. Oppure scegli una voce di sistema: sono sempre disponibili.",
+    "supertonicStepsLabel": "Qualità (passaggi di diffusione)",
+    "supertonicLanguageLabel": "Lingua",
+    "supertonicLanguageAuto": "Automatica",
+    "supertonicLanguageSheetTitle": "Lingua",
+    "supertonicLanguageSearchPlaceholder": "Cerca lingue",
+    "supertonicLanguageNames": {
+      "ar": "Arabo",
+      "bg": "Bulgaro",
+      "hr": "Croato",
+      "cs": "Ceco",
+      "da": "Danese",
+      "nl": "Olandese",
+      "en": "Inglese",
+      "et": "Estone",
+      "fi": "Finlandese",
+      "fr": "Francese",
+      "de": "Tedesco",
+      "el": "Greco",
+      "hi": "Hindi",
+      "hu": "Ungherese",
+      "id": "Indonesiano",
+      "it": "Italiano",
+      "ja": "Giapponese",
+      "ko": "Coreano",
+      "lv": "Lettone",
+      "lt": "Lituano",
+      "pl": "Polacco",
+      "pt": "Portoghese",
+      "ro": "Rumeno",
+      "ru": "Russo",
+      "sk": "Slovacco",
+      "sl": "Sloveno",
+      "es": "Spagnolo",
+      "sv": "Svedese",
+      "tr": "Turco",
+      "uk": "Ucraino",
+      "vi": "Vietnamita"
+    },
+    "toggleAutoSpeakLabel": "Attiva/disattiva la lettura automatica",
+    "openSettingsLabel": "Impostazioni TTS",
+    "playMessageLabel": "Riproduci il messaggio",
+    "stopMessageLabel": "Ferma il messaggio",
+    "autoSpeakLabel": "Leggi automaticamente le risposte",
+    "autoSpeakDescription": "Legge ad alta voce le nuove risposte appena arrivano.",
+    "engineChipKitten": "Kitten",
+    "engineChipKokoro": "Kokoro",
+    "engineChipSupertonic": "Supertonic",
+    "engineChipPhonon": "Phonon",
+    "engineChipSystem": "Sistema",
+    "stepsCount": "{{steps}} passaggi",
+    "engineKittenTagline": "Ingombro minimo. Affidabile. Ideale sui dispositivi meno recenti.",
+    "engineKokoroTagline": "Qualità massima. Avvio più lento. Alcune voci potrebbero non funzionare su tutti i dispositivi.",
+    "engineSupertonicTagline": "Avvio più rapido. Usa più RAM. Può occasionalmente saltare delle parole.",
+    "enginePhononTagline": "Avvio rapido e poca RAM. Solo inglese.",
+    "enginePhononCredit": "Modello e voci di Gradium (Apache-2.0), basati su Mimi di Kyutai.",
+    "engineSystemTagline": "Voci integrate del sistema operativo. Sempre disponibili, nessuna installazione.",
+    "engineSystemTitleIos": "Voci iOS",
+    "engineSystemTitleAndroid": "Voci Android",
+    "engineSystemTier": "sempre disponibile",
+    "engineTierLightest": "più leggero",
+    "engineTierBestQuality": "qualità migliore",
+    "engineTierFastestStart": "avvio più rapido",
+    "engineTierNatural": "inglese naturale",
+    "engineSpecsLine": "{{voices}} voci  ·  {{sizeMb}} MB  ·  ~{{ramMb}} MB di RAM",
+    "engineSystemSpecsLine": "{{voices}} voci",
+    "engineRemoveTitle": "Rimuovere {{engineTitle}}?",
+    "engineRemoveBody": "Libera ~{{sizeMb}} MB su questo dispositivo.",
+    "engineRemoveCancel": "Annulla",
+    "engineRemoveConfirm": "Rimuovi",
+    "engineInstallCta": "Installa · {{sizeMb}} MB",
+    "engineDownloadingLabel": "Download in corso…  {{pct}}%  ·  {{mbDone}} / {{sizeMb}} MB",
+    "engineRetryCta": "Riprova",
+    "voicesEmptyState": "Nessuna voce trovata.",
+    "kokoroDeviceNote": "Alcune voci potrebbero non funzionare su tutti i dispositivi.",
+    "systemNeedsInternet": "Richiede Internet",
+    "systemVoiceNumber": "Voce {{number}}",
+    "systemQualityEnhanced": "Migliorata",
+    "systemOnDeviceSection": "Su questo telefono",
+    "systemLanguagesLabel": "Lingue",
+    "systemGetMoreVoices": "Scarica altre voci",
+    "systemNoVoicesForLanguage": "Nessuna voce in {{language}} su questo telefono per ora.",
+    "systemIosSettingsHint": "Aggiungi voci in Impostazioni > Accessibilità > Contenuto vocale > Voci.",
+    "systemIosReadAndSpeakHint": "Aggiungi voci in Impostazioni > Accessibilità > Leggi e pronuncia > Voci.",
+    "systemLanguageSheetTitle": "Lingua della voce",
+    "systemLanguageSearchPlaceholder": "Cerca lingue",
+    "insufficientStorage": "Spazio insufficiente: libera {{requiredMb}} MB per installare questo motore ({{freeMb}} MB disponibili)."
+  },
+  "voiceInput": {
+    "micLabel": "Detta",
+    "recordingLabel": "Registrazione",
+    "stopLabel": "Ferma e trascrivi",
+    "cancelLabel": "Annulla l'input vocale",
+    "transcribingLabel": "Trascrizione in corso…",
+    "setupLabel": "Configura l'input vocale",
+    "setupSheetTitle": "Configura l'input vocale",
+    "setupSheetBody": "Un rapido download, poi potrai dettare offline.",
+    "settingTitle": "Input vocale",
+    "settingDescription": "Tocca il microfono nella chat per dettare; la voce viene trascritta sul tuo dispositivo.",
+    "unsupportedDeviceHelper": "Questo dispositivo è sotto le specifiche consigliate. L'input vocale sarà probabilmente lento o potrebbe non funzionare.",
+    "spokenLanguageLabel": "Lingua parlata",
+    "spokenLanguageAuto": "Rilevamento automatico",
+    "spokenLanguageDetected": "Rilevata automaticamente: {{language}}",
+    "resetLanguageCta": "Reimposta",
+    "recordingLanguageAuto": "Lingua: automatica",
+    "recordingLanguage": "Lingua: {{code}} (tocca per reimpostare)",
+    "waitingForChatLabel": "Trascrizione al termine della risposta…",
+    "tierNameBase": "Base",
+    "tierNameSmall": "Piccolo",
+    "tierNameLargeTurbo": "Large Turbo",
+    "tierHintBase": "Predefinito, veloce",
+    "tierHintSmall": "Più preciso, più lento. Meglio per altre lingue",
+    "tierHintLargeTurbo": "Molto lento sulla maggior parte dei telefoni",
+    "tierSizeLabel": "{{sizeMb}} MB",
+    "installCta": "Scarica",
+    "downloadingLabel": "Download in corso…",
+    "retryCta": "Riprova",
+    "removeCta": "Rimuovi",
+    "useCta": "Usa",
+    "inUseLabel": "In uso",
+    "modelSectionHelper": "Usato dall'input vocale e dalla voce a mani libere.",
+    "errorPermissionDenied": "Per l'input vocale serve l'accesso al microfono.",
+    "errorPermissionBlocked": "L'accesso al microfono è bloccato. Attivalo nelle Impostazioni.",
+    "errorTranscribeFailed": "Impossibile trascrivere: riprova.",
+    "errorNotInstalled": "Scarica un modello vocale per usare l'input vocale.",
+    "errorInsufficientMemory": "Questo modello di chat e l'input vocale richiedono più memoria di quella disponibile su questo telefono. Prova un modello più piccolo.",
+    "memoryAlertTitle": "Memoria al limite",
+    "memoryAlertBody": "L'input vocale richiede memoria aggiuntiva oltre a quella del modello di chat. Potrebbe diventare molto lento, oppure l'app potrebbe chiudersi.",
+    "memoryAlertTryAnyway": "Prova comunque",
+    "errorMicUnavailable": "Il microfono non risponde. Riprova, oppure passa a un modello di chat più piccolo.",
+    "errorTranscriptPartial": "Una parte della tua dettatura non è stata trascritta.",
+    "openSettingsLabel": "Apri le Impostazioni",
+    "insufficientStorage": "Spazio insufficiente: libera {{requiredMb}} MB per installare questo modello ({{freeMb}} MB disponibili)."
+  },
+  "voiceMode": {
+    "settingTitle": "Voce a mani libere",
+    "settingDescription": "Parla con il modello nella chat e ascolta le sue risposte.",
+    "unsupportedDeviceHelper": "Potrebbe essere lento su questo telefono.",
+    "startingTitle": "Avvio",
+    "startingHint": "Caricamento del riconoscimento vocale e della voce. La prima volta può richiedere un po' più di tempo.",
+    "startFailed": "Impossibile avviare la modalità vocale. Riprova.",
+    "micFailed": "Impossibile usare il microfono, quindi la modalità vocale è terminata.",
+    "listeningTitle": "In ascolto",
+    "listeningHint": "Fai una pausa quando hai finito, oppure tocca la nuvola per inviare",
+    "thinkingTitle": "Sto pensando",
+    "thinkingHint": "Tocca la nuvola per annullare",
+    "speakingTitle": "Sto parlando",
+    "speakingHint": "Tocca la nuvola per interrompere",
+    "mutedTitle": "Microfono spento",
+    "mutedHint": "Tocca il microfono per parlare di nuovo",
+    "errorTranscribe": "Non ho capito. Riprova.",
+    "errorReply": "Impossibile ottenere una risposta. Riprova.",
+    "errorSpeech": "Impossibile riprodurre la risposta ad alta voce.",
+    "pullDownHint": "Scorri verso il basso per vedere la chat",
+    "showChatLabel": "Mostra la chat",
+    "swipeUpHint": "Scorri verso l'alto per la vista vocale",
+    "cloudLabel": "Nuvola della modalità vocale",
+    "openViewLabel": "Apri la vista vocale",
+    "micSwitchLabel": "Microfono",
+    "endLabel": "Termina la modalità vocale",
+    "setupTitle": "Configura la modalità vocale",
+    "setupBody": "Due piccoli modelli girano sul tuo telefono, così puoi parlare offline.",
+    "sttRowTitle": "Riconoscimento vocale",
+    "sttRowModel": "Whisper {{tier}} · {{size}}",
+    "sttProgress": "{{done}} di {{total}}",
+    "sttDownloadFailed": "Download non riuscito. Riprova.",
+    "installedLabel": "Installato",
+    "voiceRowTitle": "Voce",
+    "voiceRowReady": "{{voice}} · pronta",
+    "voiceRowChoose": "Scegli una voce per le risposte parlate.",
+    "voiceRowFileMissing": "{{voice}} non è ancora scaricata. Con Continua viene scaricata.",
+    "voiceRowFileFailed": "Impossibile scaricare {{voice}}. Connettiti a Internet e riprova.",
+    "chooseVoiceCta": "Scegli una voce",
+    "micNote": "Ora ti chiederemo l'accesso al microfono.",
+    "micDenied": "La modalità vocale richiede l'accesso al microfono.",
+    "continueCta": "Continua",
+    "memoryTightTitle": "Memoria al limite",
+    "memoryTightBody": "La modalità vocale tiene caricati tre modelli contemporaneamente. Su questo telefono potrebbe essere lento, oppure l'app potrebbe chiudersi.",
+    "memoryWontFitTitle": "Memoria insufficiente",
+    "memoryWontFitBody": "Questi modelli richiedono più memoria di quella disponibile su questo telefono. Scegli un modello più piccolo per usare la modalità vocale.",
+    "memoryChatRow": "Modello di chat · {{name}}",
+    "memorySttRowModel": "Riconoscimento vocale · Whisper {{tier}}",
+    "memoryVoiceRow": "Voce · {{name}}",
+    "memoryNeeded": "Necessaria",
+    "memoryNeededOfTotal": "{{needed}} su {{total}} di questo telefono",
+    "continueAnywayCta": "Continua comunque",
+    "chooseSmallerModelCta": "Scegli un modello più piccolo",
+    "startLabel": "Avvia la modalità vocale",
+    "startLockedLabel": "Voce a mani libere, PocketPal Plus",
+    "startLockedHint": "Apre una breve anteprima. Scrittura e dettatura restano gratuite.",
+    "teaserTitle": "La conversazione vocale è una funzione Plus",
+    "teaserBody": "Parla a mani libere. Risponde ad alta voce.",
+    "teaserGetPlus": "Passa a Plus",
+    "teaserKeepTyping": "Continua a scrivere, gratis"
+  },
+  "onboarding": {
+    "back": "Indietro",
+    "skip": "Salta",
+    "skipForNow": "Salta per ora",
+    "splash": {
+      "brand": "PocketPal"
+    },
+    "screen1": {
+      "title": "Conosci i tuoi Pal.",
+      "titleAccent": "Pal.",
+      "body": "Piccoli amici intelligenti che vivono dentro il tuo telefono.\nPreparamo tutto: ci vorrà un minuto.",
+      "cta": "Fammi vedere",
+      "eyebrow": "Benvenuto in PocketPal"
+    },
+    "screen2": {
+      "title": "Sempre,\nOvunque.",
+      "body": "I tuoi Pal vivono dentro il tuo telefono.\nNiente internet, niente segnale: funzionano in aereo, fuori dalla rete, nei villaggi più remoti.",
+      "highlight": "Niente internet, niente segnale",
+      "cta": "Avanti",
+      "eyebrow": "L'idea",
+      "titleAccent": "Sempre,"
+    },
+    "screen3": {
+      "title": "Più piccolo,\nma tuo.",
+      "titleAccent": "Più piccolo,",
+      "body": "I Pal sul tuo telefono sono veloci e privati, ma più leggeri dell'IA nel cloud. Pensali come un compagno tascabile, non come un oracolo onnisciente.",
+      "highlight": "veloci e privati",
+      "cta": "Capito",
+      "eyebrow": "Un avvertimento"
+    },
+    "screen4": {
+      "title": "Niente esce dal tuo telefono.",
+      "titleAccent": "esce",
+      "body": "Nessun account. Nessun cloud. Nessun tracciamento. Le tue conversazioni restano tue.",
+      "highlight": "Nessun account. Nessun cloud. Nessun tracciamento.",
+      "cta": "Inizia",
+      "eyebrow": "Privacy garantita"
+    },
+    "screen5": {
+      "title": "A cosa serve il tuo Pal?",
+      "body": "Scegli di cosa vorresti parlare: troveremo un Pal adatto al tuo telefono.",
+      "topic": {
+        "smartchat": "Chat intelligente",
+        "coding": "Programmazione",
+        "education": "Istruzione",
+        "roleplay": "Gioco di ruolo",
+        "creative_writing": "Scrittura creativa",
+        "else": "Cerchi altro?"
+      },
+      "topicDescription": {
+        "smartchat": "Compagno amichevole di tutti i giorni",
+        "coding": "Scrivi codice, correggi errori, spiega",
+        "education": "Impara, spiega, fai quiz",
+        "roleplay": "Personaggi, scenari",
+        "creative_writing": "Storie, idee, bozze",
+        "else": "Sfoglia tutti i Pal più tardi nell'app"
+      }
+    },
+    "screen6": {
+      "cta": "Scarica {{name}}",
+      "ctaTemplate": "Scarica {{name}} ({{size}})",
+      "useTemplate": "Usa {{name}}",
+      "deviceRamSuffix": "GB di RAM",
+      "deviceFreeSuffix": "GB liberi",
+      "recommended": "Consigliato",
+      "downloaded": "Scaricato",
+      "modelTier": {
+        "quick": "Veloce",
+        "balanced": "Bilanciato",
+        "best": "Migliore"
+      },
+      "subtitleTemplate": "{{name}} pensa che convenga usare un piccolo modello IA sul tuo telefono: scegline uno adatto.",
+      "pal": {
+        "pip": {
+          "body": "Abbiamo trovato il Pal perfetto per te: un compagno amichevole di tutti i giorni. Abbastanza intelligente per la maggior parte delle cose, abbastanza leggero per qualsiasi telefono."
+        },
+        "codie": {
+          "body": "Ecco Codie, il tuo programmatore in coppia locale. Legge codice, scrive codice, spiega i passaggi difficili senza mai uscire dal tuo telefono."
+        },
+        "sage": {
+          "body": "Sage è paziente, curioso e ti guida passo dopo passo attraverso le idee. Un compagno di studio che porti in tasca."
+        },
+        "echo": {
+          "body": "Echo è un versatile compagno di gioco di ruolo: resta nel personaggio, dipinge scene e segue la tua storia ovunque ti porti."
+        },
+        "muse": {
+          "body": "Muse ti aiuta a scrivere. Suggerisce formulazioni, trova il ritmo e mantiene intatto il tuo tono."
+        }
+      }
+    }
+  },
+  "downloadBanner": {
+    "titleByPal": "{{name}} è in download",
+    "titleByModel": "{{name}} è in download",
+    "extraInProgress": "+{{count}} altri in corso",
+    "failedTitle": "Il download non è terminato",
+    "retry": "Riprova"
+  },
+  "plus": {
+    "eyebrow": "PocketPal Plus",
+    "headline": "Porta l'IA locale più lontano.",
+    "subline": "Plus mantiene PocketPal gratuito e open source. Le funzioni extra sono il nostro modo di ringraziarti.",
+    "unsupportedSubline": "Le funzioni Plus non funzionano ancora su questo telefono. Puoi comunque sostenere PocketPal.",
+    "thanksHeadline": "Grazie per far andare avanti PocketPal.",
+    "thanksSubline": "Plus è sbloccato su questo dispositivo.",
+    "features": {
+      "handsFreeVoice": "Voce a mani libere",
+      "localApiServer": "Server API locale"
+    },
+    "ready": "Pronto",
+    "needsRam": "Richiede {{gb}} GB di RAM",
+    "comingSoon": "In arrivo",
+    "optIn": "Disattivato",
+    "optInNote": "Disattivato su questo telefono. Attivalo nelle Impostazioni se ti senti audace.",
+    "offInSettingsNote": "Disattivato nelle Impostazioni.",
+    "speedLine": "La velocità dipende dal tuo telefono e dal modello.",
+    "inDevelopment": "Le funzioni in sviluppo potrebbero cambiare o non essere rilasciate.",
+    "chatStaysFree": "Plus è facoltativo. La chat resta gratuita.",
+    "priceCaption": "Paga quello che ti sembra giusto. Ogni importo sblocca le stesse funzioni.",
+    "buyError": "L'acquisto non è andato a buon fine. Riprova.",
+    "getPlus": "Passa a Plus · {{price}}",
+    "getPlusAnyway": "Passa comunque a Plus · {{price}}",
+    "chooseAmount": "Scegli un importo",
+    "loading": "Caricamento",
+    "pending": "In sospeso",
+    "pendingTitle": "In attesa che lo store confermi il pagamento.",
+    "pendingBody": "Plus si sblocca da solo non appena il pagamento va a buon fine. Puoi chiudere questa schermata.",
+    "unavailableTitle": "Gli acquisti non sono disponibili al momento.",
+    "unavailableBody": "Impossibile raggiungere lo store. Riprova più tardi o ripristina un acquisto precedente.",
+    "done": "Fatto",
+    "oneTimePurchase": "Acquisto una tantum",
+    "restore": "Ripristina",
+    "openSource": "Open source ↗",
+    "licence": "Acquisto una tantum di una licenza per usare Plus.",
+    "terms": "Termini",
+    "appleMediaTerms": "Termini dei servizi multimediali di Apple",
+    "noPurchaseFound": "Nessun acquisto di Plus trovato.",
+    "restoreFailed": "Impossibile raggiungere lo store. Riprova.",
+    "sidebar": {
+      "title": "PocketPal Plus",
+      "unlocked": "Sbloccato",
+      "subtitleOne": "{{first}}",
+      "subtitleTwo": "{{first}}, {{second}}",
+      "subtitleMore": "{{first}}, {{second}} e altro"
+    }
   }
 }
